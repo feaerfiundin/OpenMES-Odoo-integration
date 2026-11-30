@@ -152,6 +152,38 @@ class TestStockDocuments(OpenmesCase):
         self.assertEqual(self._on_hand(self.bread, lot), 12)
         self.assertEqual(self.env["stock.lot"].search_count([("name", "=", "B-7")]), 1)
 
+    def _waiting_delivery(self, product, qty):
+        picking = self.env["stock.picking"].create({
+            "picking_type_id": self.warehouse.out_type_id.id,
+            "location_id": self.stock.id,
+            "location_dest_id": self.env.ref("stock.stock_location_customers").id,
+            "move_ids": [(0, 0, {
+                "name": product.name, "product_id": product.id, "product_uom_qty": qty,
+                "product_uom": product.uom_id.id, "location_id": self.stock.id,
+                "location_dest_id": self.env.ref("stock.stock_location_customers").id,
+            })],
+        })
+        picking.action_confirm()
+        self.assertEqual(picking.state, "confirmed", "nothing on hand yet")
+        return picking
+
+    def test_product_receipt_reserves_the_waiting_delivery(self):
+        delivery = self._waiting_delivery(self.bread, 4)
+        doc = self._doc(42, "product_receipt", [self._line("BREAD-01", 4, "pcs", product=True)])
+        with self.mock_openmes(self._page([doc]), self._ack()):
+            self._run()
+        self.assertEqual(self._document(42).state, "acked")
+        self.assertEqual(delivery.state, "assigned")
+
+    def test_receipt_respects_no_auto_reserve(self):
+        self.env["ir.config_parameter"].sudo().set_param("stock.picking_no_auto_reserve", True)
+        delivery = self._waiting_delivery(self.bread, 4)
+        doc = self._doc(43, "product_receipt", [self._line("BREAD-01", 4, "pcs", product=True)])
+        with self.mock_openmes(self._page([doc]), self._ack()):
+            self._run()
+        self.assertEqual(self._document(43).state, "acked")
+        self.assertEqual(delivery.state, "confirmed")
+
     def test_reverse_types(self):
         self.env["stock.quant"]._update_available_quantity(self.bread, self.stock, 5)
         docs = [

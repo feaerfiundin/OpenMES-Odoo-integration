@@ -507,6 +507,13 @@ class OpenmesStockDocument(models.Model):
         not_done = moves.filtered(lambda m: m.state != "done")
         if not_done:
             raise UserError(_("Odoo could not complete the stock moves."))
+        if self.document_type not in OUTGOING_TYPES:
+            # What a validated receipt does in Odoo (stock.picking
+            # _action_done): reserve the waiting moves the new stock can
+            # cover, e.g. the delivery of the sale order this receipt was made
+            # for. These moves have no picking, so Odoo would not do it here.
+            # Honours stock.picking_no_auto_reserve like Odoo does.
+            moves._trigger_assign()
         self.write({
             "warehouse_id": warehouse.id,
             "state": "booked",
