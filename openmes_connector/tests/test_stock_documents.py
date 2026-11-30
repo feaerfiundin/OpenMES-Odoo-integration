@@ -183,6 +183,24 @@ class TestStockDocuments(OpenmesCase):
         self.assertEqual(self._document(8).state, "acked")
         self.assertEqual(self._on_hand(self.bread), 4)
 
+    def test_unit_named_in_another_installed_language_is_accepted(self):
+        # The run is in English; the document carries the unit as an Italian
+        # Odoo would have sent it.
+        self.env["res.lang"]._activate_lang("it_IT")
+        self.bread.uom_id.with_context(lang="it_IT").name = "Unità di prova"
+        doc = self._doc(40, "product_receipt", [self._line("BREAD-01", 2, "Unità di prova", product=True)])
+        with self.mock_openmes(self._page([doc]), self._ack()):
+            self.Document.with_context(lang="en_US")._openmes_sync_documents()
+        self.assertEqual(self._document(40).state, "acked")
+        self.assertEqual(self._on_hand(self.bread), 2)
+
+    def test_italian_piece_alias_is_accepted(self):
+        doc = self._doc(41, "product_receipt", [self._line("BREAD-01", 3, "pz", product=True)])
+        with self.mock_openmes(self._page([doc]), self._ack()):
+            self._run()
+        self.assertEqual(self._document(41).state, "acked")
+        self.assertEqual(self._on_hand(self.bread), 3)
+
     def test_cursor_pages_are_read_before_acknowledging(self):
         first = self._doc(9, "material_receipt", [self._line("FLOUR-01", 1, "kg")])
         second = self._doc(10, "material_receipt", [self._line("FLOUR-01", 2, "kg")])

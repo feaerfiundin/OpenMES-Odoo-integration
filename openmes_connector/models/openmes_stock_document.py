@@ -52,7 +52,7 @@ UNBOOKED_STATES = ("pending", "waiting_production", "error")
 # Unit names OpenMES and Odoo use for the same unit. No conversion happens:
 # a document line must be in the product's own unit, only spelled differently.
 UNIT_ALIASES = [
-    {"pcs", "pc", "piece", "pieces", "unit", "units", "szt", "c62", "ea", "each", "h87"},
+    {"pcs", "pc", "piece", "pieces", "unit", "units", "szt", "c62", "ea", "each", "h87", "pz", "pezzo", "pezzi", "unità"},
     {"kg", "kgm", "kilogram", "kilograms", "kilogramy"},
     {"g", "grm", "gram", "grams", "gramy"},
     {"mg", "mgm", "milligram", "milligrams"},
@@ -75,9 +75,22 @@ def normalize_unit(name):
     return unit[:-1] if unit.endswith(".") else unit
 
 
-def units_match(document_unit, uom_names):
+def uom_names(uom):
+    """The unit's name in every installed language, and in English.
+
+    OpenMES stores the unit name it was sent, in whatever language the sender
+    used, while bookings run as different users (the scheduler in English, an
+    administrator in Italian): matching only the current language refused a
+    document one run would have accepted."""
+    names = {uom.name, uom.with_context(lang="en_US").name}
+    for code, _name in uom.env["res.lang"].get_installed():
+        names.add(uom.with_context(lang=code).name)
+    return names
+
+
+def units_match(document_unit, candidates):
     unit = normalize_unit(document_unit)
-    names = {normalize_unit(n) for n in uom_names if n}
+    names = {normalize_unit(n) for n in candidates if n}
     if unit in names:
         return True
     return any(unit in group and names & group for group in UNIT_ALIASES)
@@ -702,8 +715,7 @@ class OpenmesStockDocumentLine(models.Model):
         uom = product.uom_id
         if not self.unit_of_measure:
             raise UserError(_("The line of “%s” has no unit of measure.", code))
-        names = {uom.name, uom.with_context(lang="en_US").name}
-        if not units_match(self.unit_of_measure, names):
+        if not units_match(self.unit_of_measure, uom_names(uom)):
             raise UserError(
                 _(
                     "Unit “%(unit)s” does not match the unit of “%(product)s” (%(uom)s); units are not converted.",
