@@ -17,3 +17,4 @@ from . import mrp_production_openmes_cost
 from . import stock_move
 from . import stock_warehouse
 from . import mrp_workcenter
+from . import openmes_alert
