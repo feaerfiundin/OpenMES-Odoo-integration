@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261102\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 20:53+0000\n"
+"POT-Creation-Date: 2026-11-30 18:56+0000\n"
 "PO-Revision-Date: 2026-11-15 21:50+0000\n"
 "Last-Translator: \n"
 "Language-Team: Italian\n"
@@ -18,11 +18,19 @@ msgstr ""
 
 #. module: openmes_connector
 #. odoo-python
+#: code:addons/openmes_connector/models/openmes_sync.py:0
+msgid " (Odoo work center: %(names)s)"
+msgstr " (centro di lavoro Odoo: %(names)s)"
+
+#. module: openmes_connector
+#. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid ""
 "%(count)s manufacturing order(s) could not be marked as done. See the error "
 "on each order."
-msgstr "Impossibile segnare come completati %(count)s ordine/i di produzione. Vedere l'errore su ogni ordine."
+msgstr ""
+"Impossibile segnare come completati %(count)s ordine/i di produzione. Vedere"
+" l'errore su ogni ordine."
 
 #. module: openmes_connector
 #. odoo-python
@@ -30,7 +38,9 @@ msgstr "Impossibile segnare come completati %(count)s ordine/i di produzione. Ve
 msgid ""
 "%(count)s stock document(s) are not acknowledged yet. See the message on "
 "each document."
-msgstr "%(count)s documento/i di magazzino non ancora confermato/i. Vedere il messaggio su ogni documento."
+msgstr ""
+"%(count)s documento/i di magazzino non ancora confermato/i. Vedere il "
+"messaggio su ogni documento."
 
 #. module: openmes_connector
 #. odoo-python
@@ -38,7 +48,9 @@ msgstr "%(count)s documento/i di magazzino non ancora confermato/i. Vedere il me
 msgid ""
 "%(count)s stock document(s) could not be acknowledged. See the message on "
 "each document."
-msgstr "Impossibile confermare %(count)s documento/i di magazzino. Vedere il messaggio su ogni documento."
+msgstr ""
+"Impossibile confermare %(count)s documento/i di magazzino. Vedere il "
+"messaggio su ogni documento."
 
 #. module: openmes_connector
 #. odoo-python
@@ -46,14 +58,18 @@ msgstr "Impossibile confermare %(count)s documento/i di magazzino. Vedere il mes
 msgid ""
 "%(count)s work order(s) are being updated right now; they are sent again "
 "within a minute."
-msgstr "%(count)s ordine/i di lavoro in aggiornamento; verranno inviati di nuovo entro un minuto."
+msgstr ""
+"%(count)s ordine/i di lavoro in aggiornamento; verranno inviati di nuovo "
+"entro un minuto."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid ""
 "%(count)s work order(s) could not be sent. See the error on each order."
-msgstr "Impossibile inviare %(count)s ordine/i di lavoro. Vedere l'errore su ogni ordine."
+msgstr ""
+"Impossibile inviare %(count)s ordine/i di lavoro. Vedere l'errore su ogni "
+"ordine."
 
 #. module: openmes_connector
 #. odoo-python
@@ -67,7 +83,9 @@ msgstr "%(kind)s %(product)s saltato: nessun riferimento interno."
 msgid ""
 "%(operation)s: %(created)s created, %(updated)s updated, %(skipped)s "
 "skipped, %(errors)s errors"
-msgstr "%(operation)s: %(created)s creati, %(updated)s aggiornati, %(skipped)s saltati, %(errors)s errori"
+msgstr ""
+"%(operation)s: %(created)s creati, %(updated)s aggiornati, %(skipped)s "
+"saltati, %(errors)s errori"
 
 #. module: openmes_connector
 #. odoo-python
@@ -75,7 +93,9 @@ msgstr "%(operation)s: %(created)s creati, %(updated)s aggiornati, %(skipped)s s
 msgid ""
 "%(operation)s: %(fetched)s fetched, %(booked)s booked, %(acked)s "
 "acknowledged, %(errors)s errors"
-msgstr "%(operation)s: %(fetched)s recuperati, %(booked)s registrati, %(acked)s confermati, %(errors)s errori"
+msgstr ""
+"%(operation)s: %(fetched)s recuperati, %(booked)s registrati, %(acked)s "
+"confermati, %(errors)s errori"
 
 #. module: openmes_connector
 #. odoo-python
@@ -83,7 +103,9 @@ msgstr "%(operation)s: %(fetched)s recuperati, %(booked)s registrati, %(acked)s 
 msgid ""
 "%(operation)s: %(fetched)s fetched, %(created)s created, %(updated)s "
 "updated, %(deactivated)s deactivated, %(errors)s errors"
-msgstr "%(operation)s: %(fetched)s recuperati, %(created)s creati, %(updated)s aggiornati, %(deactivated)s disattivati, %(errors)s errori"
+msgstr ""
+"%(operation)s: %(fetched)s recuperati, %(created)s creati, %(updated)s "
+"aggiornati, %(deactivated)s disattivati, %(errors)s errori"
 
 #. module: openmes_connector
 #. odoo-python
@@ -91,7 +113,9 @@ msgstr "%(operation)s: %(fetched)s recuperati, %(created)s creati, %(updated)s a
 msgid ""
 "%(product)s: recipe skipped, components without Internal Reference: "
 "%(items)s"
-msgstr "%(product)s: distinta saltata, componenti senza riferimento interno: %(items)s"
+msgstr ""
+"%(product)s: distinta saltata, componenti senza riferimento interno: "
+"%(items)s"
 
 #. module: openmes_connector
 #. odoo-python
@@ -105,7 +129,10 @@ msgid ""
 "<span class=\"badge text-bg-success me-2\" invisible=\"not openmes_webhook_registered\">Registered</span>\n"
 "                                    <span class=\"badge text-bg-warning me-2\" invisible=\"not openmes_webhook_incomplete\">Incomplete</span>\n"
 "                                    <span class=\"badge text-bg-secondary me-2\" invisible=\"openmes_webhook_registered or openmes_webhook_incomplete\">Not registered</span>"
-msgstr "<span class=\"badge text-bg-success me-2\" invisible=\"not openmes_webhook_registered\">Registrato</span>\n                                    <span class=\"badge text-bg-warning me-2\" invisible=\"not openmes_webhook_incomplete\">Incompleto</span>\n                                    <span class=\"badge text-bg-secondary me-2\" invisible=\"openmes_webhook_registered or openmes_webhook_incomplete\">Non registrato</span>"
+msgstr ""
+"<span class=\"badge text-bg-success me-2\" invisible=\"not openmes_webhook_registered\">Registrato</span>\n"
+"                                    <span class=\"badge text-bg-warning me-2\" invisible=\"not openmes_webhook_incomplete\">Incompleto</span>\n"
+"                                    <span class=\"badge text-bg-secondary me-2\" invisible=\"openmes_webhook_registered or openmes_webhook_incomplete\">Non registrato</span>"
 
 #. module: openmes_connector
 #. odoo-python
@@ -116,13 +143,20 @@ msgstr "?: riga di linea non valida"
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
 msgid "A change request is waiting for a manager's decision in OpenMES."
-msgstr "Una richiesta di modifica è in attesa della decisione di un responsabile in OpenMES."
+msgstr ""
+"Una richiesta di modifica è in attesa della decisione di un responsabile in "
+"OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid "A line has no material or product code."
 msgstr "Una riga non ha un codice materiale o prodotto."
+
+#. module: openmes_connector
+#: model:ir.model.constraint,message:openmes_connector.constraint_openmes_material_lot_sent_warehouse_lot_unique
+msgid "A lot is remembered once per warehouse."
+msgstr "Un lotto è memorizzato una sola volta per magazzino."
 
 #. module: openmes_connector
 #. odoo-python
@@ -167,7 +201,9 @@ msgstr "Confermato il"
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid ""
 "Acknowledged in OpenMES before Odoo booked it; nothing was booked in Odoo."
-msgstr "Confermato in OpenMES prima che Odoo lo registrasse; in Odoo non è stato registrato nulla."
+msgstr ""
+"Confermato in OpenMES prima che Odoo lo registrasse; in Odoo non è stato "
+"registrato nulla."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__handling__external
@@ -199,7 +235,23 @@ msgstr "Attivo"
 msgid ""
 "Actual cost from OpenMES: materials, labour and additional costs. No machine"
 " cost."
-msgstr "Costo effettivo da OpenMES: materiali, manodopera e costi aggiuntivi. Nessun costo macchina."
+msgstr ""
+"Costo effettivo da OpenMES: materiali, manodopera e costi aggiuntivi. Nessun"
+" costo macchina."
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_res_company__openmes_mo_extra_cost
+#: model:ir.model.fields,field_description:openmes_connector.field_res_config_settings__openmes_mo_extra_cost
+msgid ""
+"Add OpenMES labour and additional costs to the manufacturing order cost"
+msgstr ""
+"Aggiungi manodopera e costi aggiuntivi OpenMES al costo dell'ordine di "
+"produzione"
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_additional_cost
+msgid "Additional Costs"
+msgstr "Costi aggiuntivi"
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -209,7 +261,13 @@ msgid ""
 "erp:stock:write and erp:stock:read (without erp:stock:read no stock snapshot"
 " is sent), plus erp:webhooks:manage for webhooks. Test Connection lists the "
 "scopes the key is missing. Use https:// in production."
-msgstr "Una chiave API di OpenMES (Impostazioni → Chiavi API) con gli ambiti erp:orders:import, erp:production:read, erp:masterdata:read, erp:masterdata:write, erp:stock:write e erp:stock:read (senza erp:stock:read non viene inviato alcuno snapshot di magazzino), più erp:webhooks:manage per i webhook. Test connessione elenca gli ambiti mancanti alla chiave. In produzione usare https://."
+msgstr ""
+"Una chiave API di OpenMES (Impostazioni → Chiavi API) con gli ambiti "
+"erp:orders:import, erp:production:read, erp:masterdata:read, "
+"erp:masterdata:write, erp:stock:write e erp:stock:read (senza erp:stock:read"
+" non viene inviato alcuno snapshot di magazzino), più erp:webhooks:manage "
+"per i webhook. Test connessione elenca gli ambiti mancanti alla chiave. In "
+"produzione usare https://."
 
 #. module: openmes_connector
 #: model:ir.model.constraint,message:openmes_connector.constraint_openmes_line_code_uniq
@@ -224,7 +282,9 @@ msgstr "Il numero d'ordine OpenMES deve essere univoco."
 #. module: openmes_connector
 #: model:ir.model.constraint,message:openmes_connector.constraint_openmes_stock_document_mes_id_unique
 msgid "An OpenMES stock document can only be imported once per company."
-msgstr "Un documento di magazzino OpenMES può essere importato una sola volta per azienda."
+msgstr ""
+"Un documento di magazzino OpenMES può essere importato una sola volta per "
+"azienda."
 
 #. module: openmes_connector
 #: model:ir.model.constraint,message:openmes_connector.constraint_openmes_webhook_event_delivery_id_unique
@@ -237,7 +297,9 @@ msgstr "Una consegna webhook di OpenMES viene elaborata una sola volta."
 msgid ""
 "An OpenMES work order needs exactly one source: a sale order or a "
 "manufacturing order."
-msgstr "Un ordine di lavoro OpenMES richiede esattamente una fonte: un ordine di vendita o un ordine di produzione."
+msgstr ""
+"Un ordine di lavoro OpenMES richiede esattamente una fonte: un ordine di "
+"vendita o un ordine di produzione."
 
 #. module: openmes_connector
 #. odoo-python
@@ -245,13 +307,17 @@ msgstr "Un ordine di lavoro OpenMES richiede esattamente una fonte: un ordine di
 msgid ""
 "Another company already uses this OpenMES URL and API key. Give each company"
 " its own API key."
-msgstr "Un'altra azienda usa già questo URL e questa chiave API di OpenMES. Assegnare a ogni azienda una propria chiave API."
+msgstr ""
+"Un'altra azienda usa già questo URL e questa chiave API di OpenMES. "
+"Assegnare a ogni azienda una propria chiave API."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid "Another run is booking the OpenMES stock documents right now; skipped."
-msgstr "Un'altra esecuzione sta registrando i documenti di magazzino OpenMES; saltata."
+msgstr ""
+"Un'altra esecuzione sta registrando i documenti di magazzino OpenMES; "
+"saltata."
 
 #. module: openmes_connector
 #. odoo-python
@@ -259,7 +325,9 @@ msgstr "Un'altra esecuzione sta registrando i documenti di magazzino OpenMES; sa
 msgid ""
 "Another run is booking the OpenMES stock documents right now; try again in a"
 " minute."
-msgstr "Un'altra esecuzione sta registrando i documenti di magazzino OpenMES; riprovare tra un minuto."
+msgstr ""
+"Un'altra esecuzione sta registrando i documenti di magazzino OpenMES; "
+"riprovare tra un minuto."
 
 #. module: openmes_connector
 #. odoo-python
@@ -267,7 +335,9 @@ msgstr "Un'altra esecuzione sta registrando i documenti di magazzino OpenMES; ri
 msgid ""
 "Another warehouse of company %(company)s already has the OpenMES warehouse "
 "code “%(code)s”."
-msgstr "Un altro magazzino dell'azienda %(company)s ha già il codice magazzino OpenMES “%(code)s”."
+msgstr ""
+"Un altro magazzino dell'azienda %(company)s ha già il codice magazzino "
+"OpenMES “%(code)s”."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__change_request_status__applied
@@ -323,7 +393,7 @@ msgstr "Registra documenti di magazzino"
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__state__booked
 msgid "Booked"
-msgstr "Booked (registrato)"
+msgstr "Registrato"
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_stock_document_search
@@ -335,7 +405,10 @@ msgstr "Registrato, non confermato"
 msgid ""
 "Booked: the stock moves are done in Odoo, the acknowledgement to OpenMES is "
 "still to be sent. Acknowledged: OpenMES knows the document is booked."
-msgstr "Registrato: i movimenti di magazzino sono eseguiti in Odoo, la conferma a OpenMES deve ancora essere inviata. Confermato: OpenMES sa che il documento è registrato."
+msgstr ""
+"Registrato: i movimenti di magazzino sono eseguiti in Odoo, la conferma a "
+"OpenMES deve ancora essere inviata. Confermato: OpenMES sa che il documento "
+"è registrato."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__error_message
@@ -397,7 +470,7 @@ msgstr "Richiesta di modifica con attività"
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__mes_status__change_hold
 msgid "Change hold"
-msgstr "Change hold (blocco modifica)"
+msgstr "Blocco per modifica"
 
 #. module: openmes_connector
 #. odoo-python
@@ -432,7 +505,10 @@ msgid ""
 "Code (or ERP code) of the matching warehouse in OpenMES. When set, on-hand "
 "quantities of manufactured products and their components are pushed to "
 "OpenMES as a stock snapshot."
-msgstr "Codice (o codice ERP) del magazzino corrispondente in OpenMES. Se impostato, le quantità disponibili dei prodotti fabbricati e dei loro componenti vengono inviate a OpenMES come snapshot di magazzino."
+msgstr ""
+"Codice (o codice ERP) del magazzino corrispondente in OpenMES. Se impostato,"
+" le quantità disponibili dei prodotti fabbricati e dei loro componenti "
+"vengono inviate a OpenMES come snapshot di magazzino."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_product_product__openmes_line_code
@@ -440,12 +516,27 @@ msgstr "Codice (o codice ERP) del magazzino corrispondente in OpenMES. Se impost
 msgid ""
 "Code of the OpenMES production line for this product. Leave empty to use the"
 " default line from Settings."
-msgstr "Codice della linea di produzione OpenMES per questo prodotto. Lasciare vuoto per usare la linea predefinita delle Impostazioni."
+msgstr ""
+"Codice della linea di produzione OpenMES per questo prodotto. Lasciare vuoto"
+" per usare la linea predefinita delle Impostazioni."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__line_code
 msgid "Code of the OpenMES production line the order is planned on."
-msgstr "Codice della linea di produzione OpenMES su cui è pianificato l'ordine."
+msgstr ""
+"Codice della linea di produzione OpenMES su cui è pianificato l'ordine."
+
+#. module: openmes_connector
+#: model:ir.model.fields,help:openmes_connector.field_mrp_workcenter__openmes_workstation_code
+msgid ""
+"Code of the matching OpenMES workstation. When set, BoM operations on this "
+"work center are sent to OpenMES with this workstation (and the product's "
+"OpenMES line) at the next master data sync."
+msgstr ""
+"Codice della postazione OpenMES corrispondente. Se impostato, le operazioni "
+"di distinta su questo centro di lavoro vengono inviate a OpenMES con questa "
+"postazione (e con la linea OpenMES del prodotto) alla prossima "
+"sincronizzazione dei dati anagrafici."
 
 #. module: openmes_connector
 #: model:ir.model,name:openmes_connector.model_res_company
@@ -454,13 +545,13 @@ msgstr "Aziende"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__company_id
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order_consumption__company_id
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_webhook_event_search
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__company_id
 msgid "Company"
 msgstr "Azienda"
 
@@ -493,7 +584,11 @@ msgid ""
 "Confirming a sale order or a manufacturing order (see Settings → OpenMES) "
 "with this product creates a work order in OpenMES. The product's Internal "
 "Reference is used as the OpenMES product type code."
-msgstr "Confermando un ordine di vendita o di produzione (vedere Impostazioni → OpenMES) con questo prodotto si crea un ordine di lavoro in OpenMES. Il riferimento interno del prodotto viene usato come codice tipo prodotto in OpenMES."
+msgstr ""
+"Confermando un ordine di vendita o di produzione (vedere Impostazioni → "
+"OpenMES) con questo prodotto si crea un ordine di lavoro in OpenMES. Il "
+"riferimento interno del prodotto viene usato come codice tipo prodotto in "
+"OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
@@ -505,7 +600,8 @@ msgstr "Connesso con la chiave “%(name)s” (OpenMES %(version)s)."
 #. odoo-python
 #: code:addons/openmes_connector/models/res_config_settings.py:0
 msgid "Connected as key “%(name)s” (tenant %(tenant)s, OpenMES %(version)s)."
-msgstr "Connesso con la chiave “%(name)s” (tenant %(tenant)s, OpenMES %(version)s)."
+msgstr ""
+"Connesso con la chiave “%(name)s” (tenant %(tenant)s, OpenMES %(version)s)."
 
 #. module: openmes_connector
 #. odoo-python
@@ -519,7 +615,9 @@ msgstr "Connesso, ma OpenMES non ha descritto la chiave API."
 msgid ""
 "Connected. This OpenMES version cannot report the key's scopes (GET "
 "/api/v1/erp/me); update OpenMES to check them."
-msgstr "Connesso. Questa versione di OpenMES non può indicare gli ambiti della chiave (GET /api/v1/erp/me); aggiornare OpenMES per verificarli."
+msgstr ""
+"Connesso. Questa versione di OpenMES non può indicare gli ambiti della "
+"chiave (GET /api/v1/erp/me); aggiornare OpenMES per verificarli."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -560,7 +658,11 @@ msgid ""
 "orders and synchronise master data. Every setting here belongs to the "
 "current company: switch company to connect another plant to its own OpenMES "
 "instance."
-msgstr "Crea ordini di lavoro OpenMES da ordini di vendita o di produzione confermati e sincronizza i dati anagrafici. Ogni impostazione qui appartiene all'azienda corrente: cambiare azienda per collegare un altro stabilimento alla propria istanza OpenMES."
+msgstr ""
+"Crea ordini di lavoro OpenMES da ordini di vendita o di produzione "
+"confermati e sincronizza i dati anagrafici. Ogni impostazione qui appartiene"
+" all'azienda corrente: cambiare azienda per collegare un altro stabilimento "
+"alla propria istanza OpenMES."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__imported_count
@@ -569,6 +671,7 @@ msgstr "Creati"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__create_uid
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__create_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__create_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__create_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__create_uid
@@ -580,6 +683,7 @@ msgstr "Creato da"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__create_date
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__create_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__create_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__create_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__create_date
@@ -634,14 +738,17 @@ msgstr "Linea di produzione predefinita"
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__product_uom_id
 msgid "Default unit of measure used for all stock operations."
-msgstr "Unità di misura predefinita usata per tutte le operazioni di magazzino."
+msgstr ""
+"Unità di misura predefinita usata per tutte le operazioni di magazzino."
 
 #. module: openmes_connector
 #: model_terms:ir.actions.act_window,help:openmes_connector.action_openmes_webhook_event
 msgid ""
 "Deliveries from OpenMES are stored here and applied in the order they "
 "arrived."
-msgstr "Le consegne da OpenMES sono memorizzate qui e applicate nell'ordine di arrivo."
+msgstr ""
+"Le consegne da OpenMES sono memorizzate qui e applicate nell'ordine di "
+"arrivo."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__delivery_id
@@ -660,6 +767,7 @@ msgstr "Direzione"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__display_name
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__display_name
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__display_name
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__display_name
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__display_name
@@ -701,7 +809,8 @@ msgstr "API ERP"
 #. odoo-python
 #: code:addons/openmes_connector/models/res_company.py:0
 msgid "Enter the OpenMES URL and API key before enabling the integration."
-msgstr "Inserire URL e chiave API di OpenMES prima di attivare l'integrazione."
+msgstr ""
+"Inserire URL e chiave API di OpenMES prima di attivare l'integrazione."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__state__error
@@ -741,6 +850,17 @@ msgid "Fetched"
 msgstr "Recuperato"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__production_lot_name
+msgid "Finished Product Lot"
+msgstr "Lotto prodotto finito"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_work_order.py:0
+msgid "Finished product lot: %(lot)s."
+msgstr "Lotto del prodotto finito: %(lot)s."
+
+#. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__message_follower_ids
 msgid "Followers"
 msgstr "Follower"
@@ -768,7 +888,7 @@ msgstr "Raggruppa per"
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__handling
 msgid "Handling"
-msgstr "Handling (gestione)"
+msgstr "Gestione"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__has_message
@@ -777,6 +897,7 @@ msgstr "Ha messaggio"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__id
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__id
@@ -823,6 +944,17 @@ msgid "Is Follower"
 msgstr "È follower"
 
 #. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
+msgid "It replaces the previous Extra Unit Cost of %(old)s."
+msgstr "Sostituisce il precedente Costo unitario extra di %(old)s."
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_labor_cost
+msgid "Labour Cost"
+msgstr "Costo manodopera"
+
+#. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__mes_updated_at
 msgid "Last Change in OpenMES"
 msgstr "Ultima modifica in OpenMES"
@@ -840,6 +972,7 @@ msgstr "Ultimo aggiornamento"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__write_uid
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__write_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__write_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__write_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__write_uid
@@ -851,6 +984,7 @@ msgstr "Ultimo aggiornamento di"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__write_date
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__write_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__write_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__write_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__write_date
@@ -871,7 +1005,9 @@ msgstr "Linea"
 msgid ""
 "Line “%s” is the default OpenMES line in Settings; choose another default "
 "first."
-msgstr "La linea “%s” è la linea OpenMES predefinita nelle Impostazioni; scegliere prima un'altra predefinita."
+msgstr ""
+"La linea “%s” è la linea OpenMES predefinita nelle Impostazioni; scegliere "
+"prima un'altra predefinita."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__line_ids
@@ -880,10 +1016,24 @@ msgid "Lines"
 msgstr "Righe"
 
 #. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__lot_number
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__lot_id
+msgid "Lot"
+msgstr "Lotto"
+
+#. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__lot_number
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__lot_number
 msgid "Lot Number"
 msgstr "Numero lotto"
+
+#. module: openmes_connector
+#: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__production_lot_name
+msgid ""
+"Lot of the finished product on the manufacturing order. Odoo creates it when"
+" it closes the order after OpenMES, unless one was set by hand."
+msgstr ""
+"Lotto del prodotto finito sull'ordine di produzione. Odoo lo crea quando "
+"chiude l'ordine dopo OpenMES, a meno che non sia stato impostato a mano."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order_consumption__lot_numbers
@@ -895,7 +1045,14 @@ msgstr "Lotti"
 msgid ""
 "Lots picked for this material in OpenMES, with the picked quantity in "
 "brackets."
-msgstr "Lotti prelevati per questo materiale in OpenMES, con la quantità prelevata tra parentesi."
+msgstr ""
+"Lotti prelevati per questo materiale in OpenMES, con la quantità prelevata "
+"tra parentesi."
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__serial_activity_scheduled
+msgid "Manual Close Activity Created"
+msgstr "Attività di chiusura manuale creata"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_product_product__openmes_manufacture
@@ -907,6 +1064,11 @@ msgstr "Produci in OpenMES"
 #: model_terms:ir.ui.view,arch_db:openmes_connector.product_template_search_view_openmes
 msgid "Manufactured in OpenMES"
 msgstr "Prodotto in OpenMES"
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_res_config_settings__openmes_mo_extra_cost_available
+msgid "Manufacturing Cost Accounting Installed"
+msgstr "Contabilità costi di produzione installata"
 
 #. module: openmes_connector
 #: model:ir.model,name:openmes_connector.model_mrp_production
@@ -944,20 +1106,39 @@ msgid "Manufacturing orders marked as done."
 msgstr "Ordini di produzione segnati come completati."
 
 #. module: openmes_connector
+#: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
+msgid ""
+"Manufacturing orders mode only. When an MO is closed, Odoo uses the OpenMES "
+"settlement (fetched then if needed) and sets the MO's Extra Unit Cost to "
+"(labour + additional costs) / produced quantity. Material costs are not "
+"added: Odoo values the components itself."
+msgstr ""
+"Solo modalità ordini di produzione. Alla chiusura di un OP, Odoo usa il "
+"consuntivo OpenMES (recuperato in quel momento, se necessario) e imposta il "
+"Costo unitario extra dell'OP a (manodopera + costi aggiuntivi) / quantità "
+"prodotta. I costi dei materiali non vengono aggiunti: Odoo valorizza i "
+"componenti da sé."
+
+#. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/mrp_production.py:0
 msgid ""
 "Manufacturing orders with OpenMES work orders that are still open in OpenMES"
 " cannot be deleted: %(orders)s. Wait until OpenMES confirms the "
 "cancellation."
-msgstr "Non si possono eliminare gli ordini di produzione con ordini di lavoro OpenMES ancora aperti in OpenMES: %(orders)s. Attendere la conferma dell'annullamento da parte di OpenMES."
+msgstr ""
+"Non si possono eliminare gli ordini di produzione con ordini di lavoro "
+"OpenMES ancora aperti in OpenMES: %(orders)s. Attendere la conferma "
+"dell'annullamento da parte di OpenMES."
 
 #. module: openmes_connector
 #: model_terms:ir.actions.act_window,help:openmes_connector.action_openmes_work_order
 msgid ""
 "Mark a product as \"Manufacture in OpenMES\" and confirm a sale order or a "
 "manufacturing order with it (see Settings → OpenMES)."
-msgstr "Contrassegnare un prodotto come “Produci in OpenMES” e confermare con esso un ordine di vendita o di produzione (vedere Impostazioni → OpenMES)."
+msgstr ""
+"Contrassegnare un prodotto come “Produci in OpenMES” e confermare con esso "
+"un ordine di vendita o di produzione (vedere Impostazioni → OpenMES)."
 
 #. module: openmes_connector
 #. odoo-python
@@ -965,7 +1146,9 @@ msgstr "Contrassegnare un prodotto come “Produci in OpenMES” e confermare co
 msgid ""
 "Marked as done with %(qty)s %(uom)s produced in OpenMES (work order "
 "%(order)s)."
-msgstr "Segnato come completato con %(qty)s %(uom)s prodotti in OpenMES (ordine di lavoro %(order)s)."
+msgstr ""
+"Segnato come completato con %(qty)s %(uom)s prodotti in OpenMES (ordine di "
+"lavoro %(order)s)."
 
 #. module: openmes_connector
 #. odoo-python
@@ -973,7 +1156,9 @@ msgstr "Segnato come completato con %(qty)s %(uom)s prodotti in OpenMES (ordine 
 msgid ""
 "Marked as done with %(qty)s %(uom)s produced in OpenMES (work order "
 "%(order)s); the rest is in backorder %(backorder)s."
-msgstr "Segnato come completato con %(qty)s %(uom)s prodotti in OpenMES (ordine di lavoro %(order)s); il resto è nel backorder %(backorder)s."
+msgstr ""
+"Segnato come completato con %(qty)s %(uom)s prodotti in OpenMES (ordine di "
+"lavoro %(order)s); il resto è nel backorder %(backorder)s."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -986,9 +1171,9 @@ msgid "Material"
 msgstr "Materiale"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__material_code
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__material_code
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order_consumption__material_code
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__material_code
 msgid "Material Code"
 msgstr "Codice materiale"
 
@@ -996,6 +1181,11 @@ msgstr "Codice materiale"
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__consumption_ids
 msgid "Material Consumption"
 msgstr "Consumo materiali"
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_material_cost
+msgid "Material Cost"
+msgstr "Costo materiali"
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__document_type__material_issue
@@ -1008,11 +1198,22 @@ msgid "Material Return"
 msgstr "Reso materiale"
 
 #. module: openmes_connector
+#: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__settlement_material_cost
+msgid ""
+"Material cost from OpenMES. Never added to the manufacturing order cost: "
+"Odoo values the components itself."
+msgstr ""
+"Costo materiali da OpenMES. Non viene mai aggiunto al costo dell'ordine di "
+"produzione: Odoo valorizza i componenti da sé."
+
+#. module: openmes_connector
 #: model_terms:ir.actions.act_window,help:openmes_connector.action_openmes_stock_document
 msgid ""
 "Material issues and product receipts posted in OpenMES appear here when they"
 " are booked into Odoo."
-msgstr "I prelievi di materiale e i carichi di prodotto registrati in OpenMES compaiono qui quando vengono registrati in Odoo."
+msgstr ""
+"I prelievi di materiale e i carichi di prodotto registrati in OpenMES "
+"compaiono qui quando vengono registrati in Odoo."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -1020,7 +1221,16 @@ msgid ""
 "Material issues and product receipts posted in OpenMES are booked as stock "
 "moves every 15 minutes and acknowledged. A warehouse with unbooked documents"
 " gets no stock snapshot until they are booked."
-msgstr "I prelievi di materiale e i carichi di prodotto registrati in OpenMES vengono registrati come movimenti di magazzino ogni 15 minuti e confermati. Un magazzino con documenti non registrati non riceve alcuno snapshot di magazzino finché non vengono registrati."
+msgstr ""
+"I prelievi di materiale e i carichi di prodotto registrati in OpenMES "
+"vengono registrati come movimenti di magazzino ogni 15 minuti e confermati. "
+"Un magazzino con documenti non registrati non riceve alcuno snapshot di "
+"magazzino finché non vengono registrati."
+
+#. module: openmes_connector
+#: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_sync_log__operation__material_lots
+msgid "Material lots"
+msgstr "Lotti materiali"
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_sync_log__operation__materials
@@ -1073,7 +1283,9 @@ msgstr "Prossimo tentativo"
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid ""
 "No OpenMES line code: set one on the product or a default line in Settings."
-msgstr "Nessun codice linea OpenMES: impostarne uno sul prodotto o una linea predefinita nelle Impostazioni."
+msgstr ""
+"Nessun codice linea OpenMES: impostarne uno sul prodotto o una linea "
+"predefinita nelle Impostazioni."
 
 #. module: openmes_connector
 #: model_terms:ir.actions.act_window,help:openmes_connector.action_openmes_line
@@ -1090,7 +1302,9 @@ msgstr "Nessun documento di magazzino OpenMES"
 #: code:addons/openmes_connector/models/mrp_production.py:0
 msgid ""
 "No OpenMES work order was created: sale order line %(line)s already has one."
-msgstr "Nessun ordine di lavoro OpenMES creato: la riga dell'ordine di vendita %(line)s ne ha già uno."
+msgstr ""
+"Nessun ordine di lavoro OpenMES creato: la riga dell'ordine di vendita "
+"%(line)s ne ha già uno."
 
 #. module: openmes_connector
 #: model_terms:ir.actions.act_window,help:openmes_connector.action_openmes_work_order
@@ -1102,7 +1316,9 @@ msgstr "Ancora nessun ordine di lavoro OpenMES"
 msgid ""
 "No settlement was fetched for this work order. Use Fetch Settlement to get "
 "it from OpenMES."
-msgstr "Nessun consuntivo recuperato per questo ordine di lavoro. Usare Recupera consuntivo per ottenerlo da OpenMES."
+msgstr ""
+"Nessun consuntivo recuperato per questo ordine di lavoro. Usare Recupera "
+"consuntivo per ottenerlo da OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1181,15 +1397,35 @@ msgstr "Odoo non è riuscito a completare i movimenti di magazzino."
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
+msgid "Odoo could not create a lot for the finished product."
+msgstr "Odoo non è riuscito a creare un lotto per il prodotto finito."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid "Odoo could not mark the manufacturing order as done: %(error)s"
-msgstr "Odoo non è riuscito a segnare l'ordine di produzione come completato: %(error)s"
+msgstr ""
+"Odoo non è riuscito a segnare l'ordine di produzione come completato: "
+"%(error)s"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_work_order.py:0
+msgid ""
+"Odoo created lot %(lot)s for the finished product %(product)s: OpenMES does "
+"not report lot numbers of finished products."
+msgstr ""
+"Odoo ha creato il lotto %(lot)s per il prodotto finito %(product)s: OpenMES "
+"non segnala i numeri di lotto dei prodotti finiti."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
 msgid ""
 "Odoo has no signing secret for this webhook: unregister it, then register "
 "again."
-msgstr "Odoo non ha un segreto di firma per questo webhook: annullarne la registrazione, poi registrarlo di nuovo."
+msgstr ""
+"Odoo non ha un segreto di firma per questo webhook: annullarne la "
+"registrazione, poi registrarlo di nuovo."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1197,14 +1433,18 @@ msgstr "Odoo non ha un segreto di firma per questo webhook: annullarne la regist
 msgid ""
 "Odoo has no signing secret for webhook %s: unregister it first, then "
 "register again."
-msgstr "Odoo non ha un segreto di firma per il webhook %s: annullarne prima la registrazione, poi registrarlo di nuovo."
+msgstr ""
+"Odoo non ha un segreto di firma per il webhook %s: annullarne prima la "
+"registrazione, poi registrarlo di nuovo."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_res_config_settings__openmes_webhook_incomplete
 msgid ""
 "Odoo knows a webhook id but not its signing secret: unregister it, then "
 "register again."
-msgstr "Odoo conosce l'ID del webhook ma non il suo segreto di firma: annullarne la registrazione, poi registrarlo di nuovo."
+msgstr ""
+"Odoo conosce l'ID del webhook ma non il suo segreto di firma: annullarne la "
+"registrazione, poi registrarlo di nuovo."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1230,14 +1470,18 @@ msgstr "Solo un amministratore può ritentare gli eventi webhook di OpenMES."
 msgid ""
 "Only inventory or manufacturing managers can book or acknowledge OpenMES "
 "stock documents."
-msgstr "Solo i responsabili di magazzino o di produzione possono registrare o confermare i documenti di magazzino OpenMES."
+msgstr ""
+"Solo i responsabili di magazzino o di produzione possono registrare o "
+"confermare i documenti di magazzino OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order_settlement.py:0
 msgid ""
 "Only work orders done in OpenMES and not settled yet can fetch a settlement."
-msgstr "Solo gli ordini di lavoro completati in OpenMES e non ancora consuntivati possono recuperare un consuntivo."
+msgstr ""
+"Solo gli ordini di lavoro completati in OpenMES e non ancora consuntivati "
+"possono recuperare un consuntivo."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1295,6 +1539,11 @@ msgstr "Linea OpenMES"
 #: model:ir.model.fields,field_description:openmes_connector.field_product_template__openmes_line_code
 msgid "OpenMES Line Code"
 msgstr "Codice linea OpenMES"
+
+#. module: openmes_connector
+#: model:ir.model,name:openmes_connector.model_openmes_material_lot_sent
+msgid "OpenMES Material Lot Sent"
+msgstr "Lotto materiale inviato a OpenMES"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__order_no
@@ -1433,11 +1682,18 @@ msgid "OpenMES Work Orders"
 msgstr "Ordini di lavoro OpenMES"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_mrp_workcenter__openmes_workstation_code
+msgid "OpenMES Workstation Code"
+msgstr "Codice postazione OpenMES"
+
+#. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_client.py:0
 msgid ""
 "OpenMES answered with a redirect (HTTP %s). Check the URL (http vs https)."
-msgstr "OpenMES ha risposto con un reindirizzamento (HTTP %s). Verificare l'URL (http o https)."
+msgstr ""
+"OpenMES ha risposto con un reindirizzamento (HTTP %s). Verificare l'URL "
+"(http o https)."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1470,6 +1726,11 @@ msgid "OpenMES connection failed"
 msgstr "Connessione a OpenMES non riuscita"
 
 #. module: openmes_connector
+#: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
+msgid "OpenMES costs in the manufacturing order cost"
+msgstr "Costi OpenMES nel costo dell'ordine di produzione"
+
+#. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid "OpenMES did not cancel work order %(order)s: %(reason)s"
@@ -1487,7 +1748,9 @@ msgstr "OpenMES non ha indicato gli ambiti della chiave."
 msgid ""
 "OpenMES did not return settlement data; update OpenMES to a version that "
 "supports it."
-msgstr "OpenMES non ha restituito dati di consuntivo; aggiornare OpenMES a una versione che li supporta."
+msgstr ""
+"OpenMES non ha restituito dati di consuntivo; aggiornare OpenMES a una "
+"versione che li supporta."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1501,7 +1764,9 @@ msgstr "OpenMES non ha restituito l'ID del webhook e il segreto di firma."
 msgid ""
 "OpenMES does not know this document (HTTP 404); it is not acknowledged "
 "automatically any more. Check the document in OpenMES."
-msgstr "OpenMES non conosce questo documento (HTTP 404); non viene più confermato automaticamente. Verificare il documento in OpenMES."
+msgstr ""
+"OpenMES non conosce questo documento (HTTP 404); non viene più confermato "
+"automaticamente. Verificare il documento in OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1509,7 +1774,9 @@ msgstr "OpenMES non conosce questo documento (HTTP 404); non viene più conferma
 msgid ""
 "OpenMES endpoint not found. Check that the ERP integration module (and "
 "Warehouses, for stock) is enabled in OpenMES."
-msgstr "Endpoint OpenMES non trovato. Verificare che il modulo di integrazione ERP (e Magazzini, per il magazzino) sia attivo in OpenMES."
+msgstr ""
+"Endpoint OpenMES non trovato. Verificare che il modulo di integrazione ERP "
+"(e Magazzini, per il magazzino) sia attivo in OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1517,7 +1784,10 @@ msgstr "Endpoint OpenMES non trovato. Verificare che il modulo di integrazione E
 msgid ""
 "OpenMES finished work order %(order)s (%(qty)s %(uom)s produced), but Odoo "
 "could not mark the manufacturing order as done: %(error)s"
-msgstr "OpenMES ha completato l'ordine di lavoro %(order)s (%(qty)s %(uom)s prodotti), ma Odoo non è riuscito a segnare l'ordine di produzione come completato: %(error)s"
+msgstr ""
+"OpenMES ha completato l'ordine di lavoro %(order)s (%(qty)s %(uom)s "
+"prodotti), ma Odoo non è riuscito a segnare l'ordine di produzione come "
+"completato: %(error)s"
 
 #. module: openmes_connector
 #. odoo-python
@@ -1525,7 +1795,24 @@ msgstr "OpenMES ha completato l'ordine di lavoro %(order)s (%(qty)s %(uom)s prod
 msgid ""
 "OpenMES finished work order %(order)s with %(produced)s %(uom)s instead of "
 "%(planned)s %(uom)s (%(diff)s %(uom)s). Check the delivery and the invoice."
-msgstr "OpenMES ha completato l'ordine di lavoro %(order)s con %(produced)s %(uom)s invece di %(planned)s %(uom)s (differenza %(diff)s %(uom)s). Verificare la consegna e la fattura."
+msgstr ""
+"OpenMES ha completato l'ordine di lavoro %(order)s con %(produced)s %(uom)s "
+"invece di %(planned)s %(uom)s (differenza %(diff)s %(uom)s). Verificare la "
+"consegna e la fattura."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
+msgid ""
+"OpenMES finished work order %(order)s with %(qty)s %(uom)s produced. "
+"%(product)s is tracked by serial numbers, so Odoo did not close "
+"manufacturing order %(production)s: assign the serial numbers and mark it as"
+" done."
+msgstr ""
+"OpenMES ha completato l'ordine di lavoro %(order)s con %(qty)s %(uom)s "
+"prodotti. %(product)s è tracciato per numero di serie, quindi Odoo non ha "
+"chiuso l'ordine di produzione %(production)s: assegnare i numeri di serie e "
+"segnarlo come completato."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1533,7 +1820,9 @@ msgstr "OpenMES ha completato l'ordine di lavoro %(order)s con %(produced)s %(uo
 msgid ""
 "OpenMES finished work order %(order)s with nothing produced; the "
 "manufacturing order was left open."
-msgstr "OpenMES ha completato l'ordine di lavoro %(order)s senza produrre nulla; l'ordine di produzione è rimasto aperto."
+msgstr ""
+"OpenMES ha completato l'ordine di lavoro %(order)s senza produrre nulla; "
+"l'ordine di produzione è rimasto aperto."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -1546,13 +1835,42 @@ msgstr "Integrazione OpenMES"
 msgid ""
 "OpenMES is not configured for company %s: set the API URL and API key in "
 "Settings."
-msgstr "OpenMES non è configurato per l'azienda %s: impostare URL API e chiave API nelle Impostazioni."
+msgstr ""
+"OpenMES non è configurato per l'azienda %s: impostare URL API e chiave API "
+"nelle Impostazioni."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
+msgid ""
+"OpenMES labour (%(labor)s %(currency)s) and additional costs (%(additional)s"
+" %(currency)s) of work order %(order)s were added to the manufacturing order"
+" cost: %(unit)s %(currency)s per unit (Extra Unit Cost). Material costs from"
+" OpenMES are not added: Odoo values the components itself."
+msgstr ""
+"Manodopera (%(labor)s %(currency)s) e costi aggiuntivi (%(additional)s "
+"%(currency)s) dell'ordine di lavoro %(order)s sono stati aggiunti al costo "
+"dell'ordine di produzione: %(unit)s %(currency)s per unità (Costo unitario "
+"extra). I costi dei materiali di OpenMES non vengono aggiunti: Odoo "
+"valorizza i componenti da sé."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
+msgid ""
+"OpenMES labour and additional costs were not added to the manufacturing "
+"order cost: %(reason)s"
+msgstr ""
+"Manodopera e costi aggiuntivi di OpenMES non sono stati aggiunti al costo "
+"dell'ordine di produzione: %(reason)s"
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_res_company__openmes_default_line_id
 msgid ""
 "OpenMES line used when a product has no line of its own in this company."
-msgstr "Linea OpenMES usata quando un prodotto non ha una linea propria in questa azienda."
+msgstr ""
+"Linea OpenMES usata quando un prodotto non ha una linea propria in questa "
+"azienda."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_res_config_settings__openmes_default_line_id
@@ -1564,7 +1882,9 @@ msgstr "Linea OpenMES usata quando un prodotto non ha una linea propria."
 msgid ""
 "OpenMES line used when a product has no line of its own. The list is "
 "refreshed daily from OpenMES (scope erp:masterdata:read)."
-msgstr "Linea OpenMES usata quando un prodotto non ha una linea propria. L'elenco viene aggiornato ogni giorno da OpenMES (ambito erp:masterdata:read)."
+msgstr ""
+"Linea OpenMES usata quando un prodotto non ha una linea propria. L'elenco "
+"viene aggiornato ogni giorno da OpenMES (ambito erp:masterdata:read)."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1594,7 +1914,9 @@ msgstr "OpenMES non segnala più l'ordine di lavoro come completato."
 msgid ""
 "OpenMES order numbers are built as PREFIX-SALEORDER-LINEID or PREFIX-MO-"
 "NAME."
-msgstr "I numeri d'ordine OpenMES sono composti come PREFISSO-ORDINEVENDITA-IDRIGA o PREFISSO-OP-NOME."
+msgstr ""
+"I numeri d'ordine OpenMES sono composti come PREFISSO-ORDINEVENDITA-IDRIGA o"
+" PREFISSO-OP-NOME."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__qty_discrepancy__plan
@@ -1606,7 +1928,9 @@ msgstr "OpenMES pianifica una quantità diversa"
 msgid ""
 "OpenMES plans a different quantity than Odoo. Adjust the order in Odoo, or "
 "accept the OpenMES quantity."
-msgstr "OpenMES pianifica una quantità diversa da Odoo. Modificare l'ordine in Odoo oppure accettare la quantità OpenMES."
+msgstr ""
+"OpenMES pianifica una quantità diversa da Odoo. Modificare l'ordine in Odoo "
+"oppure accettare la quantità OpenMES."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__qty_discrepancy__production
@@ -1618,7 +1942,9 @@ msgstr "OpenMES ha prodotto una quantità diversa"
 msgid ""
 "OpenMES produced a different quantity than planned in Odoo. Check the "
 "delivery and the invoice, then accept the OpenMES quantity."
-msgstr "OpenMES ha prodotto una quantità diversa da quella pianificata in Odoo. Verificare la consegna e la fattura, poi accettare la quantità OpenMES."
+msgstr ""
+"OpenMES ha prodotto una quantità diversa da quella pianificata in Odoo. "
+"Verificare la consegna e la fattura, poi accettare la quantità OpenMES."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_product_product__openmes_line_id
@@ -1628,7 +1954,11 @@ msgid ""
 "line from Settings. The list is refreshed from OpenMES. A product shared by "
 "several companies uses this line only in the line's company; the other "
 "companies use their default line."
-msgstr "Linea di produzione OpenMES per questo prodotto. Lasciare vuoto per usare la linea predefinita delle Impostazioni. L'elenco viene aggiornato da OpenMES. Un prodotto condiviso da più aziende usa questa linea solo nell'azienda della linea; le altre aziende usano la propria linea predefinita."
+msgstr ""
+"Linea di produzione OpenMES per questo prodotto. Lasciare vuoto per usare la"
+" linea predefinita delle Impostazioni. L'elenco viene aggiornato da OpenMES."
+" Un prodotto condiviso da più aziende usa questa linea solo nell'azienda "
+"della linea; le altre aziende usano la propria linea predefinita."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -1637,7 +1967,12 @@ msgid ""
 " to Odoo at once. OpenMES must be able to reach this address; polling stays "
 "as a fallback (every hour while a webhook is registered). Save settings "
 "before registering."
-msgstr "OpenMES invia subito a Odoo le modifiche agli ordini di lavoro, i documenti di magazzino registrati e le segnalazioni di qualità. OpenMES deve poter raggiungere questo indirizzo; l'interrogazione rimane come soluzione di riserva (ogni ora mentre un webhook è registrato). Salvare le impostazioni prima di registrare."
+msgstr ""
+"OpenMES invia subito a Odoo le modifiche agli ordini di lavoro, i documenti "
+"di magazzino registrati e le segnalazioni di qualità. OpenMES deve poter "
+"raggiungere questo indirizzo; l'interrogazione rimane come soluzione di "
+"riserva (ogni ora mentre un webhook è registrato). Salvare le impostazioni "
+"prima di registrare."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1649,7 +1984,9 @@ msgstr "Quantità OpenMES accettata su %(count)s ordine/i di lavoro."
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_client.py:0
 msgid "OpenMES rate limit exceeded; the operation will be retried later."
-msgstr "Limite di richieste OpenMES superato; l'operazione verrà ritentata più tardi."
+msgstr ""
+"Limite di richieste OpenMES superato; l'operazione verrà ritentata più "
+"tardi."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1682,13 +2019,18 @@ msgid ""
 "OpenMES rejected the cancellation of work order %(order)s. Reason: "
 "%(reason)s. OpenMES keeps producing %(mes_qty)s %(uom)s although the order "
 "is cancelled in Odoo."
-msgstr "OpenMES ha rifiutato l'annullamento dell'ordine di lavoro %(order)s. Motivo: %(reason)s. OpenMES continua a produrre %(mes_qty)s %(uom)s anche se l'ordine è annullato in Odoo."
+msgstr ""
+"OpenMES ha rifiutato l'annullamento dell'ordine di lavoro %(order)s. Motivo:"
+" %(reason)s. OpenMES continua a produrre %(mes_qty)s %(uom)s anche se "
+"l'ordine è annullato in Odoo."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid "OpenMES rejected the cancellation of work order %(order)s: %(reason)s"
-msgstr "OpenMES ha rifiutato l'annullamento dell'ordine di lavoro %(order)s: %(reason)s"
+msgstr ""
+"OpenMES ha rifiutato l'annullamento dell'ordine di lavoro %(order)s: "
+"%(reason)s"
 
 #. module: openmes_connector
 #. odoo-python
@@ -1697,13 +2039,18 @@ msgid ""
 "OpenMES rejected the change of work order %(order)s (requested %(requested)s"
 " %(uom)s). Reason: %(reason)s. OpenMES keeps planning %(mes_qty)s %(uom)s. "
 "Adjust the order in Odoo or ask again."
-msgstr "OpenMES ha rifiutato la modifica dell'ordine di lavoro %(order)s (richiesta %(requested)s %(uom)s). Motivo: %(reason)s. OpenMES continua a pianificare %(mes_qty)s %(uom)s. Modificare l'ordine in Odoo o fare di nuovo la richiesta."
+msgstr ""
+"OpenMES ha rifiutato la modifica dell'ordine di lavoro %(order)s (richiesta "
+"%(requested)s %(uom)s). Motivo: %(reason)s. OpenMES continua a pianificare "
+"%(mes_qty)s %(uom)s. Modificare l'ordine in Odoo o fare di nuovo la "
+"richiesta."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid "OpenMES rejected the change of work order %(order)s: %(reason)s"
-msgstr "OpenMES ha rifiutato la modifica dell'ordine di lavoro %(order)s: %(reason)s"
+msgstr ""
+"OpenMES ha rifiutato la modifica dell'ordine di lavoro %(order)s: %(reason)s"
 
 #. module: openmes_connector
 #. odoo-python
@@ -1717,7 +2064,10 @@ msgstr "OpenMES ha rifiutato il payload: %s"
 msgid ""
 "OpenMES reported a quality issue on work order %(order)s: %(title)s (type: "
 "%(type)s, severity: %(severity)s, non-conforming quantity: %(qty)s)."
-msgstr "OpenMES ha segnalato un problema di qualità sull'ordine di lavoro %(order)s: %(title)s (tipo: %(type)s, gravità: %(severity)s, quantità non conforme: %(qty)s)."
+msgstr ""
+"OpenMES ha inviato una segnalazione di qualità sull'ordine di lavoro "
+"%(order)s: %(title)s (tipo: %(type)s, gravità: %(severity)s, quantità non "
+"conforme: %(qty)s)."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1742,7 +2092,15 @@ msgstr "Documenti di magazzino OpenMES"
 msgid ""
 "OpenMES stops sending events to Odoo and the status is polled every 15 "
 "minutes again. Continue?"
-msgstr "OpenMES smette di inviare eventi a Odoo e lo stato torna a essere interrogato ogni 15 minuti. Continuare?"
+msgstr ""
+"OpenMES smette di inviare eventi a Odoo e lo stato torna a essere "
+"interrogato ogni 15 minuti. Continuare?"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
+msgid "OpenMES summed costs in several currencies without conversion."
+msgstr "OpenMES ha sommato costi in più valute senza conversione."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1772,7 +2130,9 @@ msgstr "Webhook OpenMES"
 msgid ""
 "OpenMES will treat this document as booked, but Odoo's stock does not "
 "change. Continue only if you booked it by hand."
-msgstr "OpenMES considererà questo documento come registrato, ma il magazzino di Odoo non cambia. Continuare solo se lo si è registrato manualmente."
+msgstr ""
+"OpenMES considererà questo documento come registrato, ma il magazzino di "
+"Odoo non cambia. Continuare solo se lo si è registrato manualmente."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1781,7 +2141,10 @@ msgid ""
 "OpenMES work order %(order)s is already in production, so the change "
 "(planned %(qty)s %(uom)s) was sent as a change request. It applies once a "
 "manager approves it in OpenMES."
-msgstr "L'ordine di lavoro OpenMES %(order)s è già in produzione, quindi la modifica (pianificata %(qty)s %(uom)s) è stata inviata come richiesta di modifica. Sarà applicata quando un responsabile la approva in OpenMES."
+msgstr ""
+"L'ordine di lavoro OpenMES %(order)s è già in produzione, quindi la modifica"
+" (pianificata %(qty)s %(uom)s) è stata inviata come richiesta di modifica. "
+"Sarà applicata quando un responsabile la approva in OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1789,7 +2152,16 @@ msgstr "L'ordine di lavoro OpenMES %(order)s è già in produzione, quindi la mo
 msgid ""
 "OpenMES work order %(order)s is in production, so its cancellation was sent "
 "as a change request. It is cancelled once a manager approves it."
-msgstr "L'ordine di lavoro OpenMES %(order)s è in produzione, quindi l'annullamento è stato inviato come richiesta di modifica. Sarà annullato quando un responsabile lo approva."
+msgstr ""
+"L'ordine di lavoro OpenMES %(order)s è in produzione, quindi l'annullamento "
+"è stato inviato come richiesta di modifica. Sarà annullato quando un "
+"responsabile lo approva."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
+msgid "OpenMES work order %(order)s is not finished yet."
+msgstr "L'ordine di lavoro OpenMES %(order)s non è ancora completato."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1797,7 +2169,9 @@ msgstr "L'ordine di lavoro OpenMES %(order)s è in produzione, quindi l'annullam
 msgid ""
 "OpenMES work order %(order)s is now %(status)s (produced %(produced)s of "
 "%(planned)s %(uom)s)."
-msgstr "L'ordine di lavoro OpenMES %(order)s è ora %(status)s (prodotti %(produced)s di %(planned)s %(uom)s)."
+msgstr ""
+"L'ordine di lavoro OpenMES %(order)s è ora %(status)s (prodotti %(produced)s"
+" di %(planned)s %(uom)s)."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1809,6 +2183,12 @@ msgstr "L'ordine di lavoro OpenMES %(order)s è stato annullato."
 #: model:ir.actions.server,name:openmes_connector.ir_cron_openmes_stock_documents_ir_actions_server
 msgid "OpenMES: book stock documents"
 msgstr "OpenMES: registra documenti di magazzino"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
+msgid "OpenMES: close the manufacturing order manually"
+msgstr "OpenMES: chiudere manualmente l'ordine di produzione"
 
 #. module: openmes_connector
 #: model:ir.actions.server,name:openmes_connector.ir_cron_openmes_settlements_ir_actions_server
@@ -1893,7 +2273,7 @@ msgstr "In pausa"
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__payload_text
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_webhook_event_form
 msgid "Payload"
-msgstr "Payload (contenuto)"
+msgstr "Payload"
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__state__pending
@@ -1927,7 +2307,10 @@ msgid ""
 "Planned quantity of OpenMES work order %(order)s set to the OpenMES quantity"
 " %(new)s %(uom)s (was %(old)s %(uom)s). The sale order or manufacturing "
 "order was not changed."
-msgstr "La quantità pianificata dell'ordine di lavoro OpenMES %(order)s è stata impostata alla quantità OpenMES %(new)s %(uom)s (era %(old)s %(uom)s). L'ordine di vendita o di produzione non è stato modificato."
+msgstr ""
+"La quantità pianificata dell'ordine di lavoro OpenMES %(order)s è stata "
+"impostata alla quantità OpenMES %(new)s %(uom)s (era %(old)s %(uom)s). "
+"L'ordine di vendita o di produzione non è stato modificato."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__posted_at
@@ -1953,10 +2336,10 @@ msgstr "Quantità prodotta"
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_sync.py:0
 #: model:ir.model,name:openmes_connector.model_product_template
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__product_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__product_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__product_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order_consumption__product_id
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__product_id
 msgid "Product"
 msgstr "Prodotto"
 
@@ -1966,7 +2349,9 @@ msgstr "Prodotto"
 msgid ""
 "Product %(product)s belongs to %(company)s, but OpenMES line %(line)s "
 "belongs to another company."
-msgstr "Il prodotto %(product)s appartiene a %(company)s, ma la linea OpenMES %(line)s appartiene a un'altra azienda."
+msgstr ""
+"Il prodotto %(product)s appartiene a %(company)s, ma la linea OpenMES "
+"%(line)s appartiene a un'altra azienda."
 
 #. module: openmes_connector
 #. odoo-python
@@ -1974,7 +2359,9 @@ msgstr "Il prodotto %(product)s appartiene a %(company)s, ma la linea OpenMES %(
 msgid ""
 "Product %(product)s has no Internal Reference. It is sent to OpenMES as the "
 "product type code."
-msgstr "Il prodotto %(product)s non ha un riferimento interno. Viene inviato a OpenMES come codice tipo prodotto."
+msgstr ""
+"Il prodotto %(product)s non ha un riferimento interno. Viene inviato a "
+"OpenMES come codice tipo prodotto."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__document_type__product_issue
@@ -2002,7 +2389,9 @@ msgstr "Il prodotto “%s” non gestisce l'inventario."
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid ""
 "Product “%s” is tracked by lot or serial number, but the line has none."
-msgstr "Il prodotto “%s” è tracciato per lotto o numero di serie, ma la riga non ne ha."
+msgstr ""
+"Il prodotto “%s” è tracciato per lotto o numero di serie, ma la riga non ne "
+"ha."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__done_activity_scheduled
@@ -2033,7 +2422,10 @@ msgid ""
 "Products, BoM components (as materials), recipes and stock of warehouses "
 "with an OpenMES code. Runs automatically; save settings before running it "
 "manually."
-msgstr "Prodotti, componenti di distinta (come materiali), ricette e giacenze dei magazzini con codice OpenMES. Viene eseguito automaticamente; salvare le impostazioni prima di avviarlo manualmente."
+msgstr ""
+"Prodotti, componenti di distinta (come materiali), ricette e giacenze dei "
+"magazzini con codice OpenMES. Viene eseguito automaticamente; salvare le "
+"impostazioni prima di avviarlo manualmente."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__quantity
@@ -2058,6 +2450,11 @@ msgid "Quantity “%(qty)s” of “%(product)s” is not a number."
 msgstr "La quantità “%(qty)s” di “%(product)s” non è un numero."
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__rating_ids
+msgid "Ratings"
+msgstr "Valutazioni"
+
+#. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__payload
 msgid "Raw Payload"
 msgstr "Payload grezzo"
@@ -2073,6 +2470,11 @@ msgid "Refresh Lines"
 msgstr "Aggiorna linee"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__zero_refusals
+msgid "Refused Zeros"
+msgstr "Zeri rifiutati"
+
+#. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
 msgid "Register Webhook"
 msgstr "Registra webhook"
@@ -2082,6 +2484,15 @@ msgstr "Registra webhook"
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__mes_status__rejected
 msgid "Rejected"
 msgstr "Rifiutato"
+
+#. module: openmes_connector
+#: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
+msgid ""
+"Requires the Manufacturing cost accounting module (mrp_account); without it "
+"this option does nothing."
+msgstr ""
+"Richiede il modulo Contabilità costi di produzione (mrp_account); senza di "
+"esso questa opzione non fa nulla."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
@@ -2109,12 +2520,18 @@ msgstr "Restituito"
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_sync_log__operation__routings
 msgid "Routings"
-msgstr "Routing (cicli di lavorazione)"
+msgstr "Cicli di lavorazione"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__sent_count
 msgid "Rows Sent"
 msgstr "Righe inviate"
+
+#. module: openmes_connector
+#: model:ir.model.fields,help:openmes_connector.field_openmes_material_lot_sent__zero_refusals
+msgid "Runs in a row in which OpenMES refused this lot's 0."
+msgstr ""
+"Esecuzioni consecutive in cui OpenMES ha rifiutato lo zero di questo lotto."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__message_has_sms_error
@@ -2153,7 +2570,11 @@ msgid ""
 "Sale order lines: one work order per confirmed line. Manufacturing orders: "
 "one per confirmed MO (use with Manufacture / MTO routes and replenishment). "
 "Switching does not change existing work orders."
-msgstr "Righe d'ordine di vendita: un ordine di lavoro per ogni riga confermata. Ordini di produzione: uno per ogni OP confermato (da usare con le rotte Produzione / MTO e il riapprovvigionamento). Il cambio non modifica gli ordini di lavoro esistenti."
+msgstr ""
+"Righe d'ordine di vendita: un ordine di lavoro per ogni riga confermata. "
+"Ordini di produzione: uno per ogni OP confermato (da usare con le rotte "
+"Produzione / MTO e il riapprovvigionamento). Il cambio non modifica gli "
+"ordini di lavoro esistenti."
 
 #. module: openmes_connector
 #: model:ir.model,name:openmes_connector.model_sale_order
@@ -2200,20 +2621,26 @@ msgstr "Inviato a OpenMES con la conferma."
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid "Serial-tracked product “%s” must come with quantity 1 per line."
-msgstr "Il prodotto “%s” tracciato per numero di serie deve avere quantità 1 per riga."
+msgstr ""
+"Il prodotto “%s” tracciato per numero di serie deve avere quantità 1 per "
+"riga."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
 msgid ""
 "Set the planned quantity in Odoo to the OpenMES quantity? Nothing is sent to"
 " OpenMES and the sale order or manufacturing order is not changed."
-msgstr "Impostare la quantità pianificata in Odoo alla quantità OpenMES? Non viene inviato nulla a OpenMES e l'ordine di vendita o di produzione non viene modificato."
+msgstr ""
+"Impostare la quantità pianificata in Odoo alla quantità OpenMES? Non viene "
+"inviato nulla a OpenMES e l'ordine di vendita o di produzione non viene "
+"modificato."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/res_config_settings.py:0
 msgid "Set web.base.url to the address OpenMES can reach Odoo at."
-msgstr "Impostare web.base.url con l'indirizzo con cui OpenMES può raggiungere Odoo."
+msgstr ""
+"Impostare web.base.url con l'indirizzo con cui OpenMES può raggiungere Odoo."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__qty_discrepancy
@@ -2221,7 +2648,10 @@ msgid ""
 "Set when OpenMES plans a different quantity than Odoo once no change request"
 " is open any more, or when OpenMES finished with a different quantity than "
 "planned in Odoo."
-msgstr "Impostato quando OpenMES pianifica una quantità diversa da Odoo e non ci sono più richieste di modifica aperte, oppure quando OpenMES ha completato con una quantità diversa da quella pianificata in Odoo."
+msgstr ""
+"Impostato quando OpenMES pianifica una quantità diversa da Odoo e non ci "
+"sono più richieste di modifica aperte, oppure quando OpenMES ha completato "
+"con una quantità diversa da quella pianificata in Odoo."
 
 #. module: openmes_connector
 #: model:ir.actions.act_window,name:openmes_connector.action_openmes_config
@@ -2233,7 +2663,7 @@ msgstr "Impostazioni"
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_state
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
 msgid "Settlement"
-msgstr "Settlement (consuntivo)"
+msgstr "Consuntivo"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_attempts
@@ -2268,7 +2698,10 @@ msgid ""
 "Settlement of OpenMES work order %(order)s: scrap %(scrap)s %(uom)s, total "
 "cost %(total)s %(currency)s (%(unit)s %(currency)s per unit), %(count)s "
 "material(s) consumed."
-msgstr "Consuntivo dell'ordine di lavoro OpenMES %(order)s: scarto %(scrap)s %(uom)s, costo totale %(total)s %(currency)s (%(unit)s %(currency)s per unità), %(count)s materiale/i consumato/i."
+msgstr ""
+"Consuntivo dell'ordine di lavoro OpenMES %(order)s: scarto %(scrap)s "
+"%(uom)s, costo totale %(total)s %(currency)s (%(unit)s %(currency)s per "
+"unità), %(count)s materiale/i consumato/i."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2292,19 +2725,23 @@ msgstr "Saltati"
 msgid ""
 "Some cost items are in another currency; OpenMES summed them without "
 "conversion."
-msgstr "Alcune voci di costo sono in un'altra valuta; OpenMES le ha sommate senza conversione."
+msgstr ""
+"Alcune voci di costo sono in un'altra valuta; OpenMES le ha sommate senza "
+"conversione."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order_settlement.py:0
 msgid "Some costs are in other currencies and were summed without conversion."
-msgstr "Alcuni costi sono in altre valute e sono stati sommati senza conversione."
+msgstr ""
+"Alcuni costi sono in altre valute e sono stati sommati senza conversione."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
 msgid ""
 "Some costs are in other currencies; OpenMES summed them without conversion."
-msgstr "Alcuni costi sono in altre valute; OpenMES li ha sommati senza conversione."
+msgstr ""
+"Alcuni costi sono in altre valute; OpenMES li ha sommati senza conversione."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__source_type
@@ -2364,7 +2801,8 @@ msgstr "Movimenti di magazzino"
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid "Stock document %s could not be read; see the server log."
-msgstr "Impossibile leggere il documento di magazzino %s; vedere il log del server."
+msgstr ""
+"Impossibile leggere il documento di magazzino %s; vedere il log del server."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2372,7 +2810,9 @@ msgstr "Impossibile leggere il documento di magazzino %s; vedere il log del serv
 msgid ""
 "Stock document %s is booked or acknowledged and cannot be deleted: the "
 "record is what keeps OpenMES from having it booked in Odoo a second time."
-msgstr "Il documento di magazzino %s è registrato o confermato e non può essere eliminato: il record impedisce che OpenMES lo registri di nuovo in Odoo."
+msgstr ""
+"Il documento di magazzino %s è registrato o confermato e non può essere "
+"eliminato: il record impedisce che OpenMES lo registri di nuovo in Odoo."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2397,7 +2837,9 @@ msgstr "Impossibile leggere i documenti di magazzino da OpenMES: %s"
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid ""
 "Stock documents of %(company)s could not be read from OpenMES: %(error)s"
-msgstr "Impossibile leggere i documenti di magazzino di %(company)s da OpenMES: %(error)s"
+msgstr ""
+"Impossibile leggere i documenti di magazzino di %(company)s da OpenMES: "
+"%(error)s"
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__handling__moves
@@ -2411,7 +2853,12 @@ msgid ""
 "consumed the components and received the product, so nothing was booked "
 "twice. Not booked: acknowledged by a user without booking. Acknowledged "
 "outside Odoo: the document left the OpenMES backlog before Odoo booked it."
-msgstr "Movimenti di magazzino: registrati da questo modulo. Ordine di produzione: l'OP ha già consumato i componenti e ricevuto il prodotto, quindi nulla è stato registrato due volte. Non registrato: confermato da un utente senza registrazione. Confermato fuori da Odoo: il documento è uscito dalla coda OpenMES prima che Odoo lo registrasse."
+msgstr ""
+"Movimenti di magazzino: registrati da questo modulo. Ordine di produzione: "
+"l'OP ha già consumato i componenti e ricevuto il prodotto, quindi nulla è "
+"stato registrato due volte. Non registrato: confermato da un utente senza "
+"registrazione. Confermato fuori da Odoo: il documento è uscito dalla coda "
+"OpenMES prima che Odoo lo registrasse."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2420,7 +2867,10 @@ msgid ""
 "Stock snapshot not sent: the OpenMES stock documents could not be booked "
 "first, so unbooked consumption could be overwritten (%s). Check the scope "
 "erp:stock:read."
-msgstr "Snapshot di magazzino non inviato: i documenti di magazzino OpenMES non è stato possibile registrarli prima, quindi i consumi non registrati potrebbero essere sovrascritti (%s). Verificare l'ambito erp:stock:read."
+msgstr ""
+"Snapshot di magazzino non inviato: i documenti di magazzino OpenMES non è "
+"stato possibile registrarli prima, quindi i consumi non registrati "
+"potrebbero essere sovrascritti (%s). Verificare l'ambito erp:stock:read."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2429,7 +2879,10 @@ msgid ""
 "Stock snapshot of warehouse %(warehouse)s not sent: %(count)s OpenMES stock "
 "document(s) are not booked in Odoo yet (%(documents)s). Fix them under "
 "OpenMES > Stock Documents."
-msgstr "Snapshot di magazzino del magazzino %(warehouse)s non inviato: %(count)s documento/i di magazzino OpenMES non ancora registrato/i in Odoo (%(documents)s). Correggerli in OpenMES > Documenti di magazzino."
+msgstr ""
+"Snapshot di magazzino del magazzino %(warehouse)s non inviato: %(count)s "
+"documento/i di magazzino OpenMES non ancora registrato/i in Odoo "
+"(%(documents)s). Correggerli in OpenMES > Documenti di magazzino."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_sync_log__state__success
@@ -2467,47 +2920,58 @@ msgstr "Test connessione"
 msgid ""
 "The Internal Reference is used as the OpenMES product type code, and the\n"
 "                                components of this product's bill of materials are synchronised as materials."
-msgstr "Il riferimento interno viene usato come codice tipo prodotto OpenMES, e\n                                i componenti della distinta base di questo prodotto vengono sincronizzati come materiali."
+msgstr ""
+"Il riferimento interno viene usato come codice tipo prodotto OpenMES, e\n"
+"                                i componenti della distinta base di questo prodotto vengono sincronizzati come materiali."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__settlement_currency_id
 msgid ""
 "The Odoo currency with the OpenMES code; empty when Odoo has none. Amounts "
 "are never converted."
-msgstr "La valuta Odoo con il codice OpenMES; vuota se Odoo non ne ha una. Gli importi non vengono mai convertiti."
+msgstr ""
+"La valuta Odoo con il codice OpenMES; vuota se Odoo non ne ha una. Gli "
+"importi non vengono mai convertiti."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order_consumption__product_id
 msgid ""
 "The Odoo product whose Internal Reference equals the OpenMES material code, "
 "if exactly one does."
-msgstr "Il prodotto Odoo il cui riferimento interno coincide con il codice materiale OpenMES, se ne esiste esattamente uno."
+msgstr ""
+"Il prodotto Odoo il cui riferimento interno coincide con il codice materiale"
+" OpenMES, se ne esiste esattamente uno."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_client.py:0
 msgid "The OpenMES API key lacks the scope required for this operation."
-msgstr "La chiave API OpenMES non ha l'ambito richiesto per questa operazione."
+msgstr ""
+"La chiave API OpenMES non ha l'ambito richiesto per questa operazione."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/res_company.py:0
 msgid ""
 "The OpenMES API key must start with “%s” (Settings → API Keys in OpenMES)."
-msgstr "La chiave API OpenMES deve iniziare con “%s” (Impostazioni → Chiavi API in OpenMES)."
+msgstr ""
+"La chiave API OpenMES deve iniziare con “%s” (Impostazioni → Chiavi API in "
+"OpenMES)."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_client.py:0
 msgid ""
 "The OpenMES URL must not contain credentials, a query string or a fragment."
-msgstr "L'URL OpenMES non deve contenere credenziali, query string o frammenti."
+msgstr ""
+"L'URL OpenMES non deve contenere credenziali, query string o frammenti."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_client.py:0
 msgid "The OpenMES URL must start with http:// or https:// and name a host."
-msgstr "L'URL OpenMES deve iniziare con http:// o https:// e indicare un host."
+msgstr ""
+"L'URL OpenMES deve iniziare con http:// o https:// e indicare un host."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2516,7 +2980,9 @@ msgstr "L'URL OpenMES deve iniziare con http:// o https:// e indicare un host."
 msgid ""
 "The OpenMES line code must be at most 100 characters, without leading or "
 "trailing spaces."
-msgstr "Il codice linea OpenMES deve avere al massimo 100 caratteri, senza spazi iniziali o finali."
+msgstr ""
+"Il codice linea OpenMES deve avere al massimo 100 caratteri, senza spazi "
+"iniziali o finali."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2524,21 +2990,37 @@ msgstr "Il codice linea OpenMES deve avere al massimo 100 caratteri, senza spazi
 msgid ""
 "The OpenMES warehouse code must be at most 100 characters, without leading "
 "or trailing spaces."
-msgstr "Il codice magazzino OpenMES deve avere al massimo 100 caratteri, senza spazi iniziali o finali."
+msgstr ""
+"Il codice magazzino OpenMES deve avere al massimo 100 caratteri, senza spazi"
+" iniziali o finali."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_workcenter.py:0
+msgid ""
+"The OpenMES workstation code must be at most 50 characters, without leading "
+"or trailing spaces."
+msgstr ""
+"Il codice postazione OpenMES deve avere al massimo 50 caratteri, senza spazi"
+" iniziali o finali."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_res_config_settings__openmes_webhook_url
 msgid ""
 "The address OpenMES sends events to: the registered one, or web.base.url + "
 "/openmes/webhook."
-msgstr "L'indirizzo a cui OpenMES invia gli eventi: quello registrato, oppure web.base.url + /openmes/webhook."
+msgstr ""
+"L'indirizzo a cui OpenMES invia gli eventi: quello registrato, oppure "
+"web.base.url + /openmes/webhook."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid ""
 "The cancellation of OpenMES work orders %(orders)s is being sent to OpenMES."
-msgstr "L'annullamento degli ordini di lavoro OpenMES %(orders)s è in invio a OpenMES."
+msgstr ""
+"L'annullamento degli ordini di lavoro OpenMES %(orders)s è in invio a "
+"OpenMES."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_line__company_id
@@ -2600,14 +3082,30 @@ msgstr "La riga di “%s” non ha un'unità di misura."
 msgid ""
 "The manufacturing order was cancelled. The cancellation is waiting to be "
 "sent to OpenMES."
-msgstr "L'ordine di produzione è stato annullato. L'annullamento è in attesa di essere inviato a OpenMES."
+msgstr ""
+"L'ordine di produzione è stato annullato. L'annullamento è in attesa di "
+"essere inviato a OpenMES."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
+msgid ""
+"The manufacturing order was not closed: serial-tracked products must be "
+"closed manually (OpenMES does not report serial numbers). OpenMES produced "
+"%(qty)s %(uom)s in work order %(order)s."
+msgstr ""
+"L'ordine di produzione non è stato chiuso: i prodotti tracciati per numero "
+"di serie vanno chiusi manualmente (OpenMES non segnala i numeri di serie). "
+"OpenMES ha prodotto %(qty)s %(uom)s nell'ordine di lavoro %(order)s."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__planned_qty
 msgid ""
 "The quantity Odoo asks for. While a change request is open it can differ "
 "from the quantity OpenMES is producing."
-msgstr "La quantità richiesta da Odoo. Finché è aperta una richiesta di modifica può differire dalla quantità che OpenMES sta producendo."
+msgstr ""
+"La quantità richiesta da Odoo. Finché è aperta una richiesta di modifica può"
+" differire dalla quantità che OpenMES sta producendo."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__mes_planned_qty
@@ -2623,19 +3121,25 @@ msgstr "La quantità così come l'ha inviata OpenMES, quando non era un numero."
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__attention_change_request_id
 msgid ""
 "The rejected OpenMES change request an activity was already created for."
-msgstr "La richiesta di modifica OpenMES rifiutata per cui è già stata creata un'attività."
+msgstr ""
+"La richiesta di modifica OpenMES rifiutata per cui è già stata creata "
+"un'attività."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__origin_sale_order_id
 msgid "The sale order the manufacturing order was made for, if any."
-msgstr "L'ordine di vendita per cui è stato creato l'ordine di produzione, se presente."
+msgstr ""
+"L'ordine di vendita per cui è stato creato l'ordine di produzione, se "
+"presente."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
 msgid ""
 "The sale order was cancelled. The cancellation is waiting to be sent to "
 "OpenMES."
-msgstr "L'ordine di vendita è stato annullato. L'annullamento è in attesa di essere inviato a OpenMES."
+msgstr ""
+"L'ordine di vendita è stato annullato. L'annullamento è in attesa di essere "
+"inviato a OpenMES."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
@@ -2648,19 +3152,24 @@ msgstr "Il consuntivo è in fase di recupero da OpenMES."
 msgid ""
 "The settlement of %(count)s work order(s) could not be fetched. See the "
 "error on each order."
-msgstr "Impossibile recuperare il consuntivo di %(count)s ordine/i di lavoro. Vedere l'errore su ogni ordine."
+msgstr ""
+"Impossibile recuperare il consuntivo di %(count)s ordine/i di lavoro. Vedere"
+" l'errore su ogni ordine."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__pending_cancel
 msgid ""
 "The source document was cancelled; the cancellation is waiting to be sent to"
 " OpenMES."
-msgstr "Il documento di origine è stato annullato; l'annullamento è in attesa di essere inviato a OpenMES."
+msgstr ""
+"Il documento di origine è stato annullato; l'annullamento è in attesa di "
+"essere inviato a OpenMES."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order_consumption__unit_of_measure
 msgid "The unit of measure as OpenMES sent it; it is not converted."
-msgstr "L'unità di misura così come l'ha inviata OpenMES; non viene convertita."
+msgstr ""
+"L'unità di misura così come l'ha inviata OpenMES; non viene convertita."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2668,13 +3177,16 @@ msgstr "L'unità di misura così come l'ha inviata OpenMES; non viene convertita
 msgid ""
 "The work order prefix may only contain letters, digits, “-” and “_” (max. 20"
 " characters)."
-msgstr "Il prefisso dell'ordine di lavoro può contenere solo lettere, cifre, “-” e “_” (max. 20 caratteri)."
+msgstr ""
+"Il prefisso dell'ordine di lavoro può contenere solo lettere, cifre, “-” e "
+"“_” (max. 20 caratteri)."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
 msgid "These work orders have no quantity difference to accept."
-msgstr "Questi ordini di lavoro non hanno differenze di quantità da accettare."
+msgstr ""
+"Questi ordini di lavoro non hanno differenze di quantità da accettare."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__state__to_send
@@ -2691,14 +3203,18 @@ msgstr "Costo totale"
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__settlement_cost_per_unit
 msgid ""
 "Total cost divided by the produced quantity (0 when nothing was produced)."
-msgstr "Costo totale diviso per la quantità prodotta (0 se non è stato prodotto nulla)."
+msgstr ""
+"Costo totale diviso per la quantità prodotta (0 se non è stato prodotto "
+"nulla)."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__scrap_qty
 msgid ""
 "Total scrap reported in OpenMES, in the unit of measure of the work order's "
 "product."
-msgstr "Scarto totale segnalato in OpenMES, nell'unità di misura del prodotto dell'ordine di lavoro."
+msgstr ""
+"Scarto totale segnalato in OpenMES, nell'unità di misura del prodotto "
+"dell'ordine di lavoro."
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__document_type
@@ -2727,9 +3243,9 @@ msgid "Unexpected response from OpenMES (HTTP %s)."
 msgstr "Risposta imprevista da OpenMES (HTTP %s)."
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__unit_of_measure
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document_line__unit_of_measure
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order_consumption__unit_of_measure
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__unit_of_measure
 msgid "Unit"
 msgstr "Unità"
 
@@ -2744,7 +3260,9 @@ msgstr "Unità di misura"
 msgid ""
 "Unit “%(unit)s” does not match the unit of “%(product)s” (%(uom)s); units "
 "are not converted."
-msgstr "L'unità “%(unit)s” non corrisponde all'unità di “%(product)s” (%(uom)s); le unità non vengono convertite."
+msgstr ""
+"L'unità “%(unit)s” non corrisponde all'unità di “%(product)s” (%(uom)s); le "
+"unità non vengono convertite."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2757,7 +3275,9 @@ msgstr "Tipo di documento OpenMES sconosciuto “%s”."
 #: code:addons/openmes_connector/models/product_template.py:0
 msgid ""
 "Unknown OpenMES line “%s”. Refresh the line list in Settings → OpenMES."
-msgstr "Linea OpenMES sconosciuta “%s”. Aggiornare l'elenco linee in Impostazioni → OpenMES."
+msgstr ""
+"Linea OpenMES sconosciuta “%s”. Aggiornare l'elenco linee in Impostazioni → "
+"OpenMES."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2765,7 +3285,9 @@ msgstr "Linea OpenMES sconosciuta “%s”. Aggiornare l'elenco linee in Imposta
 msgid ""
 "Unknown OpenMES warehouse “%s”: set it as the OpenMES Warehouse Code of an "
 "Odoo warehouse."
-msgstr "Magazzino OpenMES sconosciuto “%s”: impostarlo come Codice magazzino OpenMES di un magazzino Odoo."
+msgstr ""
+"Magazzino OpenMES sconosciuto “%s”: impostarlo come Codice magazzino OpenMES"
+" di un magazzino Odoo."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2778,7 +3300,8 @@ msgstr "Errore sconosciuto"
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 msgid "Unknown product “%s”: no product has this Internal Reference."
-msgstr "Prodotto sconosciuto “%s”: nessun prodotto ha questo riferimento interno."
+msgstr ""
+"Prodotto sconosciuto “%s”: nessun prodotto ha questo riferimento interno."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -2795,7 +3318,9 @@ msgstr "Aggiornati"
 msgid ""
 "Use Settings → OpenMES → Refresh Lines to read the production lines from "
 "OpenMES."
-msgstr "Usare Impostazioni → OpenMES → Aggiorna linee per leggere le linee di produzione da OpenMES."
+msgstr ""
+"Usare Impostazioni → OpenMES → Aggiorna linee per leggere le linee di "
+"produzione da OpenMES."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_search
@@ -2819,13 +3344,15 @@ msgstr "In attesa di approvazione"
 msgid ""
 "Waiting for manufacturing order %s to be marked as done; it books this "
 "consumption itself."
-msgstr "In attesa che l'ordine di produzione %s sia segnato come completato; registrerà da sé questo consumo."
+msgstr ""
+"In attesa che l'ordine di produzione %s sia segnato come completato; "
+"registrerà da sé questo consumo."
 
 #. module: openmes_connector
 #: model:ir.model,name:openmes_connector.model_stock_warehouse
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__warehouse_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__warehouse_id
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_stock_document_search
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__warehouse_id
 msgid "Warehouse"
 msgstr "Magazzino"
 
@@ -2835,7 +3362,9 @@ msgstr "Magazzino"
 msgid ""
 "Warehouses module is disabled in OpenMES: stock snapshots and stock "
 "documents are unavailable."
-msgstr "Il modulo Magazzini è disattivato in OpenMES: snapshot di magazzino e documenti di magazzino non sono disponibili."
+msgstr ""
+"Il modulo Magazzini è disattivato in OpenMES: snapshot di magazzino e "
+"documenti di magazzino non sono disponibili."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2880,13 +3409,17 @@ msgstr "Webhook registrato (ID %(id)s) per %(url)s."
 msgid ""
 "Webhook registered (id %(id)s) for %(url)s. The address is not https: events"
 " travel unencrypted. Use https in production."
-msgstr "Webhook registrato (ID %(id)s) per %(url)s. L'indirizzo non è https: gli eventi viaggiano senza cifratura. In produzione usare https."
+msgstr ""
+"Webhook registrato (ID %(id)s) per %(url)s. L'indirizzo non è https: gli "
+"eventi viaggiano senza cifratura. In produzione usare https."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/res_config_settings.py:0
 msgid "Webhook unregistered. Odoo polls OpenMES every 15 minutes again."
-msgstr "Registrazione del webhook annullata. Odoo torna a interrogare OpenMES ogni 15 minuti."
+msgstr ""
+"Registrazione del webhook annullata. Odoo torna a interrogare OpenMES ogni "
+"15 minuti."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
@@ -2908,26 +3441,37 @@ msgstr "Storico comunicazioni del sito web"
 msgid ""
 "What the work order was created from: a confirmed sale order line or a "
 "confirmed manufacturing order."
-msgstr "Da cosa è stato creato l'ordine di lavoro: una riga d'ordine di vendita confermata o un ordine di produzione confermato."
+msgstr ""
+"Da cosa è stato creato l'ordine di lavoro: una riga d'ordine di vendita "
+"confermata o un ordine di produzione confermato."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_webhook_event__result
 msgid ""
 "Whether the event changed anything in Odoo (e.g. an unknown order number "
 "changes nothing)."
-msgstr "Se l'evento ha modificato qualcosa in Odoo (ad es. un numero d'ordine sconosciuto non modifica nulla)."
+msgstr ""
+"Se l'evento ha modificato qualcosa in Odoo (ad es. un numero d'ordine "
+"sconosciuto non modifica nulla)."
 
 #. module: openmes_connector
 #: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__settlement_state
 msgid ""
 "Whether the settlement (consumption, scrap and cost) of the finished order "
 "was fetched from OpenMES."
-msgstr "Se il consuntivo (consumo, scarto e costo) dell'ordine completato è stato recuperato da OpenMES."
+msgstr ""
+"Se il consuntivo (consumo, scarto e costo) dell'ordine completato è stato "
+"recuperato da OpenMES."
 
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__change_request_status__cancelled
 msgid "Withdrawn"
 msgstr "Ritirata"
+
+#. module: openmes_connector
+#: model:ir.model,name:openmes_connector.model_mrp_workcenter
+msgid "Work Center"
+msgstr "Centro di lavoro"
 
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__work_order_id
@@ -2947,6 +3491,16 @@ msgid "Work Orders"
 msgstr "Ordini di lavoro"
 
 #. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_workcenter.py:0
+msgid ""
+"Work center %(other)s (company %(company)s) already has the OpenMES "
+"workstation code “%(code)s”."
+msgstr ""
+"Il centro di lavoro %(other)s (azienda %(company)s) ha già il codice "
+"postazione OpenMES “%(code)s”."
+
+#. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
 msgid "Work order number prefix"
 msgstr "Prefisso numero ordine di lavoro"
@@ -2958,9 +3512,31 @@ msgid "Work orders sent to OpenMES."
 msgstr "Ordini di lavoro inviati a OpenMES."
 
 #. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_sync.py:0
+msgid ""
+"[%(warehouse)s] %(material)s / %(lot)s: the 0 was refused %(count)s times "
+"and is no longer sent; set the lot to 0 in OpenMES."
+msgstr ""
+"[%(warehouse)s] %(material)s / %(lot)s: lo zero è stato rifiutato %(count)s "
+"volte e non viene più inviato; impostare il lotto a 0 in OpenMES."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_workcenter.py:0
+msgid "all companies"
+msgstr "tutte le aziende"
+
+#. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
 msgid "https://mes.example.com"
 msgstr "https://mes.example.com"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
+msgid "no currency"
+msgstr "nessuna valuta"
 
 #. module: openmes_connector
 #. odoo-python
@@ -2979,7 +3555,9 @@ msgstr "nessun motivo indicato"
 msgid ""
 "order_no of the work order in OpenMES. Unique and stable, so a repeated send"
 " never creates a duplicate."
-msgstr "order_no dell'ordine di lavoro in OpenMES. Univoco e stabile, quindi un invio ripetuto non crea mai un duplicato."
+msgstr ""
+"order_no dell'ordine di lavoro in OpenMES. Univoco e stabile, quindi un "
+"invio ripetuto non crea mai un duplicato."
 
 #. module: openmes_connector
 #. odoo-python
@@ -2991,7 +3569,9 @@ msgstr "elenco delle linee di produzione"
 #. odoo-python
 #: code:addons/openmes_connector/models/res_config_settings.py:0
 msgid "products, materials, material lots, BoMs and routings"
-msgstr "prodotti, materiali, lotti di materiale, distinte base e cicli di lavorazione"
+msgstr ""
+"prodotti, materiali, lotti di materiale, distinte base e cicli di "
+"lavorazione"
 
 #. module: openmes_connector
 #. odoo-python
@@ -3004,6 +3584,16 @@ msgstr "registrazione dei webhook"
 #: code:addons/openmes_connector/models/res_config_settings.py:0
 msgid "sending and cancelling work orders"
 msgstr "invio e annullamento degli ordini di lavoro"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
+msgid ""
+"several OpenMES work orders (%(orders)s) are finished for this manufacturing"
+" order."
+msgstr ""
+"più ordini di lavoro OpenMES (%(orders)s) sono completati per questo ordine "
+"di produzione."
 
 #. module: openmes_connector
 #. odoo-python
@@ -3024,180 +3614,24 @@ msgid "stock snapshot and acknowledging stock documents"
 msgstr "snapshot di magazzino e conferma dei documenti di magazzino"
 
 #. module: openmes_connector
-#: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__mes_updated_at
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
 msgid ""
-"updated_at of the newest OpenMES state applied. An older state (a late "
-"webhook or a re-read) never overwrites a newer one."
-msgstr "updated_at dello stato OpenMES più recente applicato. Uno stato più vecchio (un webhook in ritardo o una rilettura) non sovrascrive mai uno più recente."
-
-#. module: openmes_connector
-#: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
-msgid ""
-"web.base.url is not https: webhook events would travel unencrypted. Use "
-"https in production."
-msgstr "web.base.url non è https: gli eventi webhook viaggerebbero senza cifratura. In produzione usare https."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_line.py:0
-#: code:addons/openmes_connector/models/openmes_stock_document.py:0
-#: code:addons/openmes_connector/models/openmes_sync.py:0
-msgid "… and %s more."
-msgstr "… e altri %s."
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_mrp_workcenter__openmes_workstation_code
-msgid "OpenMES Workstation Code"
-msgstr "Codice postazione OpenMES"
-
-#. module: openmes_connector
-#: model:ir.model.fields,help:openmes_connector.field_mrp_workcenter__openmes_workstation_code
-msgid ""
-"Code of the matching OpenMES workstation. When set, BoM operations on this "
-"work center are sent to OpenMES with this workstation (and the product's "
-"OpenMES line) at the next master data sync."
-msgstr "Codice della postazione OpenMES corrispondente. Se impostato, le operazioni di distinta su questo centro di lavoro vengono inviate a OpenMES con questa postazione (e con la linea OpenMES del prodotto) alla prossima sincronizzazione dei dati anagrafici."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_workcenter.py:0
-msgid ""
-"The OpenMES workstation code must be at most 50 characters, without leading "
-"or trailing spaces."
-msgstr "Il codice postazione OpenMES deve avere al massimo 50 caratteri, senza spazi iniziali o finali."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_workcenter.py:0
-msgid ""
-"Work center %(other)s (company %(company)s) already has the OpenMES "
-"workstation code “%(code)s”."
-msgstr "Il centro di lavoro %(other)s (azienda %(company)s) ha già il codice postazione OpenMES “%(code)s”."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_workcenter.py:0
-msgid "all companies"
-msgstr "tutte le aziende"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_sync.py:0
-msgid " (Odoo work center: %(names)s)"
-msgstr " (centro di lavoro Odoo: %(names)s)"
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__lot_id
-msgid "Lot"
-msgstr "Lotto"
-
-#. module: openmes_connector
-#: model:ir.model,name:openmes_connector.model_openmes_material_lot_sent
-msgid "OpenMES Material Lot Sent"
-msgstr "Lotto materiale inviato a OpenMES"
-
-#. module: openmes_connector
-#: model:ir.model.constraint,message:openmes_connector.constraint_openmes_material_lot_sent_warehouse_lot_unique
-msgid "A lot is remembered once per warehouse."
-msgstr "Un lotto è memorizzato una sola volta per magazzino."
-
-#. module: openmes_connector
-#: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_sync_log__operation__material_lots
-msgid "Material lots"
-msgstr "Lotti materiali"
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__zero_refusals
-msgid "Refused Zeros"
-msgstr "Zeri rifiutati"
-
-#. module: openmes_connector
-#: model:ir.model.fields,help:openmes_connector.field_openmes_material_lot_sent__zero_refusals
-msgid "Runs in a row in which OpenMES refused this lot's 0."
-msgstr "Esecuzioni consecutive in cui OpenMES ha rifiutato lo zero di questo lotto."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_sync.py:0
-msgid ""
-"[%(warehouse)s] %(material)s / %(lot)s: the 0 was refused %(count)s times and is "
-"no longer sent; set the lot to 0 in OpenMES."
-msgstr "[%(warehouse)s] %(material)s / %(lot)s: lo zero è stato rifiutato %(count)s volte e non viene più inviato; impostare il lotto a 0 in OpenMES."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_work_order.py:0
-msgid "Odoo could not create a lot for the finished product."
-msgstr "Odoo non è riuscito a creare un lotto per il prodotto finito."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_work_order.py:0
-msgid "Odoo created lot %(lot)s for the finished product %(product)s: OpenMES does not report lot numbers of finished products."
-msgstr "Odoo ha creato il lotto %(lot)s per il prodotto finito %(product)s: OpenMES non segnala i numeri di lotto dei prodotti finiti."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_work_order.py:0
-msgid "Finished product lot: %(lot)s."
-msgstr "Lotto del prodotto finito: %(lot)s."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
-msgid "OpenMES: close the manufacturing order manually"
-msgstr "OpenMES: chiudere manualmente l'ordine di produzione"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
-msgid "OpenMES finished work order %(order)s with %(qty)s %(uom)s produced. %(product)s is tracked by serial numbers, so Odoo did not close manufacturing order %(production)s: assign the serial numbers and mark it as done."
-msgstr "OpenMES ha completato l'ordine di lavoro %(order)s con %(qty)s %(uom)s prodotti. %(product)s è tracciato per numero di serie, quindi Odoo non ha chiuso l'ordine di produzione %(production)s: assegnare i numeri di serie e segnarlo come completato."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
-msgid "The manufacturing order was not closed: serial-tracked products must be closed manually (OpenMES does not report serial numbers). OpenMES produced %(qty)s %(uom)s in work order %(order)s."
-msgstr "L'ordine di produzione non è stato chiuso: i prodotti tracciati per numero di serie vanno chiusi manualmente (OpenMES non segnala i numeri di serie). OpenMES ha prodotto %(qty)s %(uom)s nell'ordine di lavoro %(order)s."
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__production_lot_name
-msgid "Finished Product Lot"
-msgstr "Lotto prodotto finito"
-
-#. module: openmes_connector
-#: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__production_lot_name
-msgid "Lot of the finished product on the manufacturing order. Odoo creates it when it closes the order after OpenMES, unless one was set by hand."
-msgstr "Lotto del prodotto finito sull'ordine di produzione. Odoo lo crea quando chiude l'ordine dopo OpenMES, a meno che non sia stato impostato a mano."
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__serial_activity_scheduled
-msgid "Manual Close Activity Created"
-msgstr "Attività di chiusura manuale creata"
+"the settlement is in %(currency)s, the company currency is "
+"%(company_currency)s. Amounts are never converted."
+msgstr ""
+"il consuntivo è in %(currency)s, la valuta dell'azienda è "
+"%(company_currency)s. Gli importi non vengono mai convertiti."
 
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "OpenMES labour and additional costs were not added to the manufacturing order cost: %(reason)s"
-msgstr "Manodopera e costi aggiuntivi di OpenMES non sono stati aggiunti al costo dell'ordine di produzione: %(reason)s"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "OpenMES work order %(order)s is not finished yet."
-msgstr "L'ordine di lavoro OpenMES %(order)s non è ancora completato."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "several OpenMES work orders (%(orders)s) are finished for this manufacturing order."
-msgstr "più ordini di lavoro OpenMES (%(orders)s) sono completati per questo ordine di produzione."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "the settlement of OpenMES work order %(order)s could not be fetched (%(error)s). The manufacturing order was closed without them."
-msgstr "non è stato possibile recuperare il consuntivo dell'ordine di lavoro OpenMES %(order)s (%(error)s). L'ordine di produzione è stato chiuso senza di essi."
+msgid ""
+"the settlement of OpenMES work order %(order)s could not be fetched "
+"(%(error)s). The manufacturing order was closed without them."
+msgstr ""
+"non è stato possibile recuperare il consuntivo dell'ordine di lavoro OpenMES"
+" %(order)s (%(error)s). L'ordine di produzione è stato chiuso senza di essi."
 
 #. module: openmes_connector
 #. odoo-python
@@ -3206,78 +3640,27 @@ msgid "unknown error"
 msgstr "errore sconosciuto"
 
 #. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "OpenMES summed costs in several currencies without conversion."
-msgstr "OpenMES ha sommato costi in più valute senza conversione."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "the settlement is in %(currency)s, the company currency is %(company_currency)s. Amounts are never converted."
-msgstr "il consuntivo è in %(currency)s, la valuta dell'azienda è %(company_currency)s. Gli importi non vengono mai convertiti."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "no currency"
-msgstr "nessuna valuta"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "OpenMES labour (%(labor)s %(currency)s) and additional costs (%(additional)s %(currency)s) of work order %(order)s were added to the manufacturing order cost: %(unit)s %(currency)s per unit (Extra Unit Cost). Material costs from OpenMES are not added: Odoo values the components itself."
-msgstr "Manodopera (%(labor)s %(currency)s) e costi aggiuntivi (%(additional)s %(currency)s) dell'ordine di lavoro %(order)s sono stati aggiunti al costo dell'ordine di produzione: %(unit)s %(currency)s per unità (Costo unitario extra). I costi dei materiali di OpenMES non vengono aggiunti: Odoo valorizza i componenti da sé."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cost.py:0
-msgid "It replaces the previous Extra Unit Cost of %(old)s."
-msgstr "Sostituisce il precedente Costo unitario extra di %(old)s."
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_res_company__openmes_mo_extra_cost
-#: model:ir.model.fields,field_description:openmes_connector.field_res_config_settings__openmes_mo_extra_cost
-msgid "Add OpenMES labour and additional costs to the manufacturing order cost"
-msgstr "Aggiungi manodopera e costi aggiuntivi OpenMES al costo dell'ordine di produzione"
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_res_config_settings__openmes_mo_extra_cost_available
-msgid "Manufacturing Cost Accounting Installed"
-msgstr "Contabilità costi di produzione installata"
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_material_cost
-msgid "Material Cost"
-msgstr "Costo materiali"
-
-#. module: openmes_connector
-#: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__settlement_material_cost
-msgid "Material cost from OpenMES. Never added to the manufacturing order cost: Odoo values the components itself."
-msgstr "Costo materiali da OpenMES. Non viene mai aggiunto al costo dell'ordine di produzione: Odoo valorizza i componenti da sé."
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_labor_cost
-msgid "Labour Cost"
-msgstr "Costo manodopera"
-
-#. module: openmes_connector
-#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__settlement_additional_cost
-msgid "Additional Costs"
-msgstr "Costi aggiuntivi"
+#: model:ir.model.fields,help:openmes_connector.field_openmes_work_order__mes_updated_at
+msgid ""
+"updated_at of the newest OpenMES state applied. An older state (a late "
+"webhook or a re-read) never overwrites a newer one."
+msgstr ""
+"updated_at dello stato OpenMES più recente applicato. Uno stato più vecchio "
+"(un webhook in ritardo o una rilettura) non sovrascrive mai uno più recente."
 
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
-msgid "OpenMES costs in the manufacturing order cost"
-msgstr "Costi OpenMES nel costo dell'ordine di produzione"
+msgid ""
+"web.base.url is not https: webhook events would travel unencrypted. Use "
+"https in production."
+msgstr ""
+"web.base.url non è https: gli eventi webhook viaggerebbero senza cifratura. "
+"In produzione usare https."
 
 #. module: openmes_connector
-#: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
-msgid "Manufacturing orders mode only. When an MO is closed, Odoo uses the OpenMES settlement (fetched then if needed) and sets the MO's Extra Unit Cost to (labour + additional costs) / produced quantity. Material costs are not added: Odoo values the components itself."
-msgstr "Solo modalità ordini di produzione. Alla chiusura di un OP, Odoo usa il consuntivo OpenMES (recuperato in quel momento, se necessario) e imposta il Costo unitario extra dell'OP a (manodopera + costi aggiuntivi) / quantità prodotta. I costi dei materiali non vengono aggiunti: Odoo valorizza i componenti da sé."
-
-#. module: openmes_connector
-#: model_terms:ir.ui.view,arch_db:openmes_connector.res_config_settings_view_form_openmes
-msgid "Requires the Manufacturing cost accounting module (mrp_account); without it this option does nothing."
-msgstr "Richiede il modulo Contabilità costi di produzione (mrp_account); senza di esso questa opzione non fa nulla."
-
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_line.py:0
+#: code:addons/openmes_connector/models/openmes_stock_document.py:0
+#: code:addons/openmes_connector/models/openmes_sync.py:0
+msgid "… and %s more."
+msgstr "… e altri %s."
