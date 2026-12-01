@@ -89,16 +89,33 @@ class OpenmesSync(models.AbstractModel):
 
     @api.model
     def _item_name(self, product):
-        return product.with_context(display_default_code=False).display_name[:255]
+        return product.with_context(display_default_code=False, lang=self._export_lang()).display_name[:255]
+
+    @api.model
+    def _export_lang(self):
+        """Language of the texts sent to OpenMES: the company's.
+
+        The hourly jobs run as the scheduler, without a language (so in
+        English), while a button is pressed by a user in theirs. Names and
+        units that follow whoever runs the sync would flip between "Units"
+        and "Unità" from one run to the next, and OpenMES refuses a quantity
+        whose unit differs from the one it holds.
+        """
+        return self.env.company.partner_id.lang or "en_US"
+
+    @api.model
+    def _unit_name(self, product):
+        return product.uom_id.with_context(lang=self._export_lang()).name[:20]
 
     @api.model
     def _product_row(self, product):
+        product = product.with_context(lang=self._export_lang())
         return {
             "code": product.default_code,
             "name": self._item_name(product),
             "description": (product.description_sale or "")[:2000] or None,
             "category": product.categ_id.name[:100] if product.categ_id else None,
-            "unit_of_measure": product.uom_id.name[:20],
+            "unit_of_measure": self._unit_name(product),
             "external_code": str(product.id),
             "external_system": EXTERNAL_SYSTEM,
             "is_active": bool(product.active),
@@ -107,12 +124,12 @@ class OpenmesSync(models.AbstractModel):
     @api.model
     def _material_row(self, product):
         # The cost is per company.
-        product = product.with_company(self.env.company)
+        product = product.with_company(self.env.company).with_context(lang=self._export_lang())
         row = {
             "code": product.default_code,
             "name": self._item_name(product),
             "category": product.categ_id.name[:100] if product.categ_id else None,
-            "unit_of_measure": product.uom_id.name[:20],
+            "unit_of_measure": self._unit_name(product),
             "tracking_type": TRACKING_MAP.get(product.tracking, "none"),
             "external_code": str(product.id),
             "external_system": EXTERNAL_SYSTEM,
@@ -421,7 +438,7 @@ class OpenmesSync(models.AbstractModel):
                     {
                         kind: product.default_code,
                         "quantity": max(0.0, float_round(on_hand.get(product, 0.0), precision_digits=4)),
-                        "unit_of_measure": product.uom_id.name[:20],
+                        "unit_of_measure": self._unit_name(product),
                     }
                 )
         return rows
@@ -480,7 +497,7 @@ class OpenmesSync(models.AbstractModel):
                     "material_code": product.default_code,
                     "lot_number": lot.name,
                     "quantity_available": qty,
-                    "unit_of_measure": product.uom_id.name[:20],
+                    "unit_of_measure": self._unit_name(product),
                 }
                 expiry = self._lot_expiry(lot, tz)
                 if expiry:

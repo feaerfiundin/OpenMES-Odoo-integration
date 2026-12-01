@@ -139,6 +139,35 @@ class TestMasterData(OpenmesCase):
         self.assertEqual(rows["CAKE-01"]["quantity"], 0)
         self.assertEqual(logs.mapped("state"), ["success", "success"])
 
+    def test_units_and_names_follow_the_company_language_not_the_runner(self):
+        # The hourly jobs run without a language (English); a user pressing the
+        # button has theirs. Both must send the same unit and name, or OpenMES
+        # refuses the quantity ("Units" is not "Unità").
+        self.env["res.lang"]._activate_lang("it_IT")
+        self.env.company.partner_id.lang = "it_IT"
+        self.uom_kg.with_context(lang="it_IT").name = "Chilogrammo di prova"
+        self.flour.with_context(lang="it_IT").name = "Farina di prova"
+        warehouse = self.env["stock.warehouse"].search([("company_id", "=", self.env.company.id)], limit=1)
+        warehouse.openmes_code = "0100"
+
+        sent = {}
+        for lang in ("en_US", "fr_FR", None):
+            runner = self.env["openmes.sync"].with_context(lang=lang)
+            sent[lang] = (
+                runner._unit_name(self.flour),
+                runner._material_row(self.flour)["name"],
+                {r["material_code"]: r["unit_of_measure"] for r in runner._stock_rows(warehouse, self.env["product.product"], self.flour)},
+            )
+        self.assertEqual(len(set(map(repr, sent.values()))), 1, "the same whoever runs the sync")
+        unit, name, rows = sent["en_US"]
+        self.assertEqual(unit, "Chilogrammo di prova")
+        self.assertIn("Farina di prova", name)
+        self.assertEqual(rows["FLOUR-01"], "Chilogrammo di prova")
+
+    def test_units_in_english_when_the_company_has_no_language(self):
+        self.env.company.partner_id.lang = False
+        self.assertEqual(self.env["openmes.sync"].with_context(lang="it_IT")._unit_name(self.flour), self.uom_kg.with_context(lang="en_US").name)
+
     def test_stock_skips_warehouses_without_code(self):
         self.env["stock.warehouse"].search([]).write({"openmes_code": False})
         with self.mock_openmes(FakeResponse(200, {"data": [], "meta": {"next_cursor": None}})):
