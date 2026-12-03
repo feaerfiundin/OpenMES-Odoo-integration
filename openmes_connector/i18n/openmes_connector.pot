@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:38+0000\n"
-"PO-Revision-Date: 2026-12-03 10:38+0000\n"
+"POT-Creation-Date: 2026-12-03 10:54+0000\n"
+"PO-Revision-Date: 2026-12-03 10:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -3197,6 +3197,14 @@ msgstr ""
 msgid ""
 "The work order prefix may only contain letters, digits, “-” and “_” (max. 20"
 " characters)."
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"These OpenMES work orders are being updated right now: try again in a "
+"moment."
 msgstr ""
 
 #. module: openmes_connector

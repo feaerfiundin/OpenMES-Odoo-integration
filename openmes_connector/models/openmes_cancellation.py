@@ -71,6 +71,12 @@ class OpenmesWorkOrder(models.Model):
         self.ensure_one()
         return self.env["openmes.client"].sudo().with_company(self.company_id or self.env.company)
 
+    def _openmes_lock_for_cancel(self):
+        """Reserve the rows before calling OpenMES: each call raises an event that
+        updates them, and the cancellation must not be rolled back by it."""
+        if len(self._openmes_try_lock()) < len(self):
+            raise UserError(_("These OpenMES work orders are being updated right now: try again in a moment."))
+
     def _openmes_is_live(self):
         """Known to OpenMES and neither finished nor cancelled there."""
         self.ensure_one()
@@ -107,6 +113,7 @@ class OpenmesWorkOrder(models.Model):
         orders = self.sudo().filtered(
             lambda w: w.source_type == "sale_line" and w._openmes_is_live() and not w.cancelling
         )
+        orders._openmes_lock_for_cancel()
         for work_order in orders:
             held = self.env["openmes.cancellation"]._hold(work_order)
             if held != "held":
@@ -213,6 +220,9 @@ class OpenmesCancellation(models.Model):
 
     def _advance(self):
         self.ensure_one()
+        orders = self.root_order_ids | self.child_order_ids
+        if len(orders._openmes_try_lock()) < len(orders):
+            return  # being updated elsewhere: the next run takes it
         if self.state == "releasing":
             if not self._release(self.root_order_ids | self.child_order_ids):
                 self.state = "rejected"
@@ -476,6 +486,7 @@ class MrpProduction(models.Model):
         live = self._openmes_live_orders()
         if live:
             Cancellation = self.env["openmes.cancellation"]
+            live._openmes_lock_for_cancel()
             held = live.browse()
             for work_order in live:
                 try:
@@ -517,6 +528,7 @@ class MrpProduction(models.Model):
         held = self.env["openmes.work.order"].sudo()
         unsent = held
         root_orders = held
+        (self | children).sudo().openmes_work_order_ids._openmes_lock_for_cancel()
         try:
             for work_order in self.sudo().openmes_work_order_ids.filtered(lambda w: w.state != "cancelled"):
                 result = Cancellation._hold(work_order)
@@ -717,6 +729,7 @@ class SaleOrder(models.Model):
             lambda p: p.state not in ("cancel", "done"))
         held = self.env["openmes.work.order"].sudo()
         unsent, started = held, held
+        (line_orders | productions.openmes_work_order_ids)._openmes_lock_for_cancel()
         try:
             for work_order in line_orders:
                 result = Cancellation._hold(work_order, only_if_not_started=True)

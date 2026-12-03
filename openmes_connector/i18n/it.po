@@ -4109,3 +4109,13 @@ msgstr "serve anche a un altro ordine"
 #: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "not started: cancelled with this order"
 msgstr "non iniziato: annullato insieme a questo ordine"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"These OpenMES work orders are being updated right now: try again in a "
+"moment."
+msgstr ""
+"Questi ordini di lavoro OpenMES sono in aggiornamento in questo momento: "
+"riprovare tra poco."
