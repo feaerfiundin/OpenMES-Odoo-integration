@@ -215,6 +215,7 @@ class TestCancellation(OpenmesCase):
         self.assertEqual(work_order.state, "cancelled")
         self._advance(mes)
         self.assertFalse(work_order.cancelling)
+        self.assertEqual(work_order.change_request_status, "APPLIED")
 
     def test_completion_is_not_undone_by_an_event_of_the_same_second(self):
         work_order = self._orders()[2].openmes_work_order_ids

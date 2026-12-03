@@ -225,8 +225,7 @@ class OpenmesCancellation(models.Model):
             return  # being updated elsewhere: the next run takes it
         # An event may have cancelled a work order before this check, which then
         # skips it: it is not waiting for anything any more.
-        orders.filtered(lambda w: w.state == "cancelled" and w.cancelling).write(
-            {"cancelling": False, "pending_cancel": False, "last_error": False})
+        orders.filtered(lambda w: w.state == "cancelled" and w.cancelling)._openmes_mark_cancelled()
         if self.state == "releasing":
             if not self._release(self.root_order_ids | self.child_order_ids):
                 self.state = "rejected"
