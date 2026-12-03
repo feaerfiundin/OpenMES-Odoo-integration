@@ -201,6 +201,21 @@ class TestCancellation(OpenmesCase):
         self._advance(mes)
         self.assertEqual(work_order.state, "cancelled")
 
+    def test_event_arriving_before_the_check_clears_being_cancelled(self):
+        self._configure(order_source="sale_lines")
+        order = self._create_order([(self.bread, 3, {})])
+        order.action_confirm()
+        work_order = order.openmes_work_order_ids
+        work_order.write({"state": "sent", "mes_id": 3, "mes_status": "IN_PROGRESS"})
+        mes = FakeMes(work_order)
+        mes.set(work_order, status="IN_PROGRESS")
+        self._run(mes, work_order.action_openmes_cancel_in_mes)
+        mes.orders[work_order.name].update(status="CANCELLED")
+        work_order._openmes_apply_status({"status": "CANCELLED"})
+        self.assertEqual(work_order.state, "cancelled")
+        self._advance(mes)
+        self.assertFalse(work_order.cancelling)
+
     def test_completion_is_not_undone_by_an_event_of_the_same_second(self):
         work_order = self._orders()[2].openmes_work_order_ids
         stamp = "2026-12-01T10:00:00+00:00"
