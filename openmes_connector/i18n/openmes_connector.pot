@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:23+0000\n"
-"PO-Revision-Date: 2026-12-03 09:23+0000\n"
+"POT-Creation-Date: 2026-12-03 09:28+0000\n"
+"PO-Revision-Date: 2026-12-03 09:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -105,9 +105,7 @@ msgstr ""
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid ""
-"%(order)s: %(status)s, produced %(produced)s, steps completed %(done)s of "
-"%(total)s%(steps)s"
+msgid "%(order)s: %(status)s, produced %(produced)s, %(phases)s"
 msgstr ""
 
 #. module: openmes_connector
@@ -3373,6 +3371,12 @@ msgstr ""
 
 #. module: openmes_connector
 #. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+msgid "no production step opened yet"
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 #: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
 msgid "no reason given"
@@ -3444,6 +3448,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/openmes_connector/models/res_config_settings.py:0
 msgid "status pull, change requests and settlement"
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+msgid "steps completed %(done)s of %(total)s (%(steps)s)"
 msgstr ""
 
 #. module: openmes_connector

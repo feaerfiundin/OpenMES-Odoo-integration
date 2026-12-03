@@ -3745,16 +3745,6 @@ msgstr "%(order)s: %(error)s"
 #. module: openmes_connector
 #. odoo-python
 #: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid ""
-"%(order)s: %(status)s, produced %(produced)s, steps completed %(done)s of "
-"%(total)s%(steps)s"
-msgstr ""
-"%(order)s: %(status)s, prodotto %(produced)s, fasi completate %(done)s su "
-"%(total)s%(steps)s"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
 msgid "%(order)s: incomplete answer from OpenMES"
 msgstr "%(order)s: risposta incompleta da OpenMES"
 
@@ -3845,3 +3835,21 @@ msgstr "la produzione è iniziata in Odoo"
 #: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
 msgid "production has started in OpenMES"
 msgstr "la produzione è iniziata in OpenMES"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+msgid "%(order)s: %(status)s, produced %(produced)s, %(phases)s"
+msgstr "%(order)s: %(status)s, prodotto %(produced)s, %(phases)s"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+msgid "no production step opened yet"
+msgstr "nessuna fase di produzione ancora aperta"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+msgid "steps completed %(done)s of %(total)s (%(steps)s)"
+msgstr "fasi completate %(done)s su %(total)s (%(steps)s)"

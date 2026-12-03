@@ -48,8 +48,17 @@ class MrpProduction(models.Model):
         parents = self.filtered(lambda p: p.state != "cancel" and p.company_id.sudo().openmes_enabled)
         # Before cancelling: Odoo unlinks the moves that lead to the other orders.
         plan = parents._openmes_plan_linked_cancellation()
+        generated = self.browse([entry[0] for entry in plan["entries"]] if plan else []).sudo()
+        before = generated.activity_ids
         res = super().action_cancel()
         parents._openmes_apply_linked_cancellation(plan)
+        # Odoo asks the cancelled orders' owners to react to the cancellation of
+        # the parent; there is nothing left to do on those that went with it.
+        generated.invalidate_recordset(["activity_ids"])
+        warning = self.env.ref("mail.mail_activity_data_warning")
+        (generated.filtered(lambda p: p.state == "cancel").activity_ids - before).filtered(
+            lambda a: a.automated and a.activity_type_id == warning
+        ).unlink()
         return res
 
     # ── Finding the orders ───────────────────────────────────────────────────
@@ -154,16 +163,22 @@ class MrpProduction(models.Model):
                 )
                 for step in operations
             ]
-            done = sum(1 for step in operations if step.get("status") == "DONE")
+            if steps:
+                phases = _(
+                    "steps completed %(done)s of %(total)s (%(steps)s)",
+                    done=sum(1 for step in operations if step.get("status") == "DONE"),
+                    total=len(operations),
+                    steps="; ".join(steps),
+                )
+            else:
+                phases = _("no production step opened yet")
             details.append(
                 _(
-                    "%(order)s: %(status)s, produced %(produced)s, steps completed %(done)s of %(total)s%(steps)s",
+                    "%(order)s: %(status)s, produced %(produced)s, %(phases)s",
                     order=work_order.name,
                     status=statuses.get(status, status),
-                    produced=float(data.get("produced_qty") or 0.0),
-                    done=done,
-                    total=len(operations),
-                    steps=" (%s)" % "; ".join(steps) if steps else "",
+                    produced="%g" % float(data.get("produced_qty") or 0.0),
+                    phases=phases,
                 )
             )
             if (
@@ -232,7 +247,7 @@ class MrpProduction(models.Model):
         items, kept = [], []
         for production_id, blocker, details in entries:
             production = self.env["mrp.production"].sudo().browse(production_id)
-            label = "%s (%s, %s %s)" % (
+            label = "%s (%s, %g %s)" % (
                 production.name,
                 production.product_id.display_name,
                 production.product_qty,

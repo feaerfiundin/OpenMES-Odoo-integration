@@ -78,6 +78,7 @@ class TestCancelLinkedProductions(OpenmesCase):
         self.assertEqual((desk | frame | tube).mapped("state"), ["cancel"] * 3)
         self.assertTrue(all((frame | tube).openmes_work_order_ids.mapped("pending_cancel")))
         self.assertFalse(desk.activity_ids)
+        self.assertFalse((frame | tube).activity_ids, "nothing left to do on the cancelled orders")
         self.assertIn("Step 1: Ready", str(desk.message_ids.mapped("body")))
 
     def test_a_started_order_and_what_it_needs_stay_open(self):
