@@ -611,14 +611,17 @@ class MrpProduction(models.Model):
         """The MOs producing what this one consumes (one level), also through the
         internal transfers of a multi-step warehouse."""
         self.ensure_one()
+        return self._openmes_producing(self.move_raw_ids.move_orig_ids) - self
+
+    def _openmes_producing(self, moves):
+        """The MOs that produce what these moves carry."""
         found = self.browse()
         seen = self.env["stock.move"]
-        moves = self.move_raw_ids.move_orig_ids
         while moves:
             seen |= moves
             found |= moves.production_id
             moves = moves.filtered(lambda m: not m.production_id).move_orig_ids - seen
-        return found - self
+        return found
 
     def _openmes_generated_productions(self):
         """Every MO generated for these ones, level by level."""
@@ -724,6 +727,8 @@ class SaleOrder(models.Model):
             self.env["openmes.work.order"].sudo()
             .search([("origin_sale_order_id", "=", self.id)]).production_id
             | order.procurement_group_id.mrp_production_ids
+            # Also the MOs OpenMES knows nothing about, found from the deliveries.
+            | Production._openmes_producing(order.order_line.move_ids.move_orig_ids)
         )
         productions = (roots | roots._openmes_generated_productions()).filtered(
             lambda p: p.state not in ("cancel", "done"))

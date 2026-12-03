@@ -150,6 +150,18 @@ class TestCancellation(OpenmesCase):
         self.assertEqual(order.state, "cancel")
         self.assertEqual((desk | frame | tube).mapped("state"), ["cancel"] * 3)
 
+    def test_sale_cancellation_reaches_production_not_in_openmes(self):
+        self.env["openmes.work.order"].search([]).unlink()
+        self.desk.openmes_manufacture = False
+        order = self._create_order([(self.desk, 1, {})])
+        order.order_line.product_id.route_ids |= self.env.ref("stock.route_warehouse0_mto")
+        self.frame.openmes_manufacture = self.tube.openmes_manufacture = False
+        order.action_confirm()
+        desk = self.env["mrp.production"].search([("product_id", "=", self.desk.id)], limit=1, order="id desc")
+        self.assertFalse(desk.openmes_work_order_ids)
+        order._action_cancel()
+        self.assertEqual(desk.state, "cancel")
+
     def test_sale_cancellation_reports_started_production(self):
         order, desk, frame, tube, mes = self._sale()
         mes.set(desk, status="IN_PROGRESS")
