@@ -34,12 +34,20 @@ Features
   this at once; once the order is in production it becomes a change request
   that a manager approves or rejects in OpenMES — the decision comes back to
   Odoo and is posted on the sale order (or MO).
-* **Cancelling an MO** also cancels the MOs generated for its components,
-  level by level. Odoo first asks OpenMES for the status of each of them and of
-  every production step, and cancels only those nobody has started and no other
-  order needs. The others, including any whose state could not be read, stay
-  open and are listed in a To-Do on the cancelled MO. Merging or splitting MOs
-  does not do this.
+* **Cancelling waits for OpenMES.** Odoo cancels a document only when OpenMES
+  has confirmed that its work orders are cancelled. *Cancel* on an MO first puts
+  the work orders on hold in OpenMES, so nobody starts or goes on with them. An
+  order that has not started is cancelled at once. For one in production a
+  manager decides: until then the MO is *Being Cancelled*, and it is released if
+  the manager rejects. If OpenMES cannot be reached, nothing is cancelled.
+* **Component MOs** generated for a cancelled MO (at every level) are held and
+  cancelled with it when nobody has started them and no other order needs them.
+  The others stay open and are listed in a To-Do.
+* **Cancelling a sale order** checks its production: what has not started is
+  cancelled (the sale order waits for OpenMES to confirm), what has started is
+  left running and its responsible gets a To-Do. A sale-line work order in
+  production is then cancelled with *Cancel in OpenMES* on the work order.
+  Needs an OpenMES version with the ``hold`` and ``release`` ERP endpoints.
 * **Production feedback**: the OpenMES status, planned and produced quantity
   and completion time are pulled back every 15 minutes (one request for all
   statuses) and posted on the sale order (or MO) chatter.
@@ -585,9 +593,7 @@ Known limitations
   way, and until then the work order shows the quantity difference. The MO
   consumes its BoM quantities, not what OpenMES reported, and the stock
   documents of an MO that is not done yet block its warehouse's snapshot.
-  Cancelling a sale order does not cancel the MTO manufacturing order made
-  for it (standard Odoo), so its OpenMES work order keeps running until the
-  MO itself is cancelled. A flagged product sold from stock (no MO) never
+  A flagged product sold from stock (no MO) never
   reaches OpenMES in this mode.
 * Settlement: fetched once per work order — consumption or costs recorded in
   OpenMES after the order was done are not picked up. Unless the MO cost

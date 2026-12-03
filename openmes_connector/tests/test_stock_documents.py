@@ -8,7 +8,7 @@ from odoo.tests import tagged
 from odoo.tests.common import new_test_user
 from odoo.tools import mute_logger
 
-from .common import FakeResponse, OpenmesCase, import_report
+from .common import REQUEST_PATH, FakeMes, FakeResponse, OpenmesCase, import_report
 
 
 @tagged("post_install", "-at_install")
@@ -540,7 +540,8 @@ class TestStockDocuments(OpenmesCase):
 
     def test_cancelled_mo_document_is_booked(self):
         production, work_order = self._mo_work_order()
-        production.action_cancel()
+        with patch(REQUEST_PATH, side_effect=FakeMes(work_order)):
+            production.action_cancel()
         doc = self._doc(32, "material_issue", [self._line("FLOUR-01", 1, "kg")], work_order_no=work_order.name)
         with self.mock_openmes(self._page([doc]), self._ack()):
             self._run()

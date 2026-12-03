@@ -29,12 +29,6 @@ class SaleOrder(models.Model):
         self._openmes_create_work_orders()
         return res
 
-    def _action_cancel(self):
-        res = super()._action_cancel()
-        # Only work orders made from the lines; MO work orders follow their MO.
-        self.sudo().openmes_work_order_ids._openmes_queue_cancellation()
-        return res
-
     def write(self, vals):
         res = super().write(vals)
         if "commitment_date" in vals:

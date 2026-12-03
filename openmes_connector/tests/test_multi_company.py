@@ -201,7 +201,7 @@ class TestMultiCompany(OpenmesCase):
 
     def test_cancellation_goes_to_the_owning_instance(self):
         wo_b = self._sent(self.company_b, mes_id=5)
-        wo_b.sale_order_id._action_cancel()
+        wo_b._openmes_queue_cancellation()
         self.assertTrue(wo_b.pending_cancel)
         answer = FakeResponse(200, {"data": {"result": "cancelled", "work_order": {"id": 5}}})
         with self.route(lambda call: answer) as calls:

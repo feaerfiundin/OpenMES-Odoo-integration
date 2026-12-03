@@ -437,6 +437,7 @@ msgid "Cancellation to Send"
 msgstr "Annullamento da inviare"
 
 #. module: openmes_connector
+#: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_cancellation__state__done
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__mes_status__cancelled
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__state__cancelled
 msgid "Cancelled"
@@ -550,6 +551,7 @@ msgid "Companies"
 msgstr "Aziende"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__company_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__company_id
@@ -676,6 +678,7 @@ msgid "Created"
 msgstr "Creati"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__create_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__create_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__create_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__create_uid
@@ -688,6 +691,7 @@ msgid "Created by"
 msgstr "Creato da"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__create_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__create_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__create_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__create_date
@@ -781,6 +785,7 @@ msgid "Direction"
 msgstr "Direzione"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__display_name
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__display_name
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__display_name
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__display_name
@@ -804,7 +809,7 @@ msgstr "N. documento"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_webhook_event__state__done
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__mes_status__done
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_webhook_event_search
@@ -913,6 +918,7 @@ msgid "Has Message"
 msgstr "Ha messaggio"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__id
@@ -947,7 +953,7 @@ msgstr "In produzione"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__mes_status__in_progress
 msgid "In progress"
 msgstr "In corso"
@@ -990,6 +996,7 @@ msgid "Last Refresh"
 msgstr "Ultimo aggiornamento"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__write_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__write_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__write_uid
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__write_uid
@@ -1002,6 +1009,7 @@ msgid "Last Updated by"
 msgstr "Ultimo aggiornamento di"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__write_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__write_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_material_lot_sent__write_date
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__write_date
@@ -2211,6 +2219,7 @@ msgstr ""
 
 #. module: openmes_connector
 #. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid "OpenMES work order %(order)s was cancelled."
 msgstr "L'ordine di lavoro OpenMES %(order)s è stato annullato."
@@ -2318,7 +2327,7 @@ msgstr "Payload"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_stock_document__state__pending
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_webhook_event__state__pending
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__mes_status__pending
@@ -2518,6 +2527,7 @@ msgid "Register Webhook"
 msgstr "Registra webhook"
 
 #. module: openmes_connector
+#: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_cancellation__state__rejected
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__change_request_status__rejected
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__mes_status__rejected
 msgid "Rejected"
@@ -2582,6 +2592,7 @@ msgid "Sale Line"
 msgstr "Riga ordine di vendita"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__sale_order_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__sale_order_id
 msgid "Sale Order"
 msgstr "Ordine di vendita"
@@ -2755,7 +2766,7 @@ msgstr "Più prodotti hanno il riferimento interno “%s”."
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__skipped_count
 msgid "Skipped"
 msgstr "Saltati"
@@ -2795,6 +2806,7 @@ msgid "Source Document"
 msgstr "Documento di origine"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__state
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__state
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_sync_log__state
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__state
@@ -3276,6 +3288,7 @@ msgstr "Tipo"
 
 #. module: openmes_connector
 #. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
 msgid "Unexpected answer from OpenMES to the cancellation."
 msgstr "Risposta imprevista da OpenMES all'annullamento."
@@ -3532,6 +3545,7 @@ msgid "Work Center"
 msgstr "Centro di lavoro"
 
 #. module: openmes_connector
+#: model:ir.model,name:openmes_connector.model_mrp_workorder
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_stock_document__work_order_id
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order_consumption__work_order_id
 msgid "Work Order"
@@ -3732,55 +3746,31 @@ msgstr "… e altri %s."
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid "%(number)s. %(name)s: %(status)s"
-msgstr "%(number)s. %(name)s: %(status)s"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid "%(order)s: %(error)s"
-msgstr "%(order)s: %(error)s"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid "%(order)s: incomplete answer from OpenMES"
-msgstr "%(order)s: risposta incompleta da OpenMES"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "%(order)s: not sent to OpenMES yet"
 msgstr "%(order)s: non ancora inviato a OpenMES"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid "Cancelled together with %(order)s: not started yet."
-msgstr "Annullato insieme a %(order)s: non era ancora iniziato."
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "Generated manufacturing orders still open"
 msgstr "Ordini di produzione collegati ancora aperti"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "Manufacturing orders generated by this one:"
 msgstr "Ordini di produzione generati da questo:"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "Ready"
 msgstr "Pronta"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid ""
 "These orders were not cancelled together with this one. Check whether they "
 "are still needed."
@@ -3790,66 +3780,332 @@ msgstr ""
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "already done"
 msgstr "già completato"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "also needed by %(order)s"
 msgstr "serve anche a %(order)s"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid "cancelled, not started"
-msgstr "annullato, non era iniziato"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
-msgid "its state in OpenMES could not be read"
-msgstr "non è stato possibile leggere il suo stato in OpenMES"
-
-#. module: openmes_connector
-#. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "left as it is: %(reason)s"
 msgstr "lasciato aperto: %(reason)s"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "not in OpenMES"
 msgstr "non presente in OpenMES"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "production has started in Odoo"
 msgstr "la produzione è iniziata in Odoo"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "production has started in OpenMES"
 msgstr "la produzione è iniziata in OpenMES"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "%(order)s: %(status)s, produced %(produced)s, %(phases)s"
 msgstr "%(order)s: %(status)s, prodotto %(produced)s, %(phases)s"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "no production step opened yet"
 msgstr "nessuna fase di produzione ancora aperta"
 
 #. module: openmes_connector
 #. odoo-python
-#: code:addons/openmes_connector/models/mrp_production_openmes_cancel.py:0
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 msgid "steps completed %(done)s of %(total)s (%(steps)s)"
 msgstr "fasi completate %(done)s su %(total)s (%(steps)s)"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "%(orders)s: waiting for OpenMES to confirm the cancellation."
+msgstr "%(orders)s: in attesa che OpenMES confermi l'annullamento."
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_mrp_production__openmes_cancelling
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__cancelling
+#: model:ir.model.fields,field_description:openmes_connector.field_sale_order__openmes_cancelling
+msgid "Being Cancelled"
+msgstr "In annullamento"
+
+#. module: openmes_connector
+#: model_terms:ir.ui.view,arch_db:openmes_connector.mrp_production_form_view_openmes_cancelling
+#: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form_cancelling
+msgid "Being cancelled: on hold in OpenMES, waiting for its confirmation."
+msgstr "In annullamento: bloccato in OpenMES, in attesa della conferma."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"Being cancelled: the orders are on hold in OpenMES and are cancelled in Odoo"
+" when OpenMES confirms."
+msgstr ""
+"In annullamento: gli ordini sono bloccati in OpenMES e verranno annullati in"
+" Odoo quando OpenMES conferma."
+
+#. module: openmes_connector
+#: model_terms:ir.ui.view,arch_db:openmes_connector.view_order_form_openmes_cancelling
+msgid "Being cancelled: waiting for OpenMES to confirm."
+msgstr "In annullamento: in attesa della conferma di OpenMES."
+
+#. module: openmes_connector
+#: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form_cancelling
+msgid "Cancel in OpenMES"
+msgstr "Annulla in OpenMES"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"Cancel these manufacturing orders and wait for OpenMES to confirm before "
+"deleting them: %(orders)s."
+msgstr ""
+"Annullare questi ordini di produzione e attendere la conferma di OpenMES "
+"prima di eliminarli: %(orders)s."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Cancellation refused by OpenMES"
+msgstr "Annullamento rifiutato da OpenMES"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Cancellation requested in Odoo."
+msgstr "Annullamento richiesto in Odoo."
+
+#. module: openmes_connector
+#: model:ir.model,name:openmes_connector.model_openmes_cancellation
+msgid "Cancellation waiting for OpenMES"
+msgstr "Annullamento in attesa di OpenMES"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Cancelled in Odoo."
+msgstr "Annullato in Odoo."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Cancelled: OpenMES confirmed it."
+msgstr "Annullato: confermato da OpenMES."
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__child_order_ids
+msgid "Child Order"
+msgstr "Ordine collegato"
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__child_production_ids
+msgid "Child Production"
+msgstr "Produzione collegata"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"Manufacturing order %(mo)s was not cancelled (%(reason)s): it needs to be "
+"cancelled by hand if no longer needed."
+msgstr ""
+"L'ordine di produzione %(mo)s non è stato annullato (%(reason)s): se non "
+"serve più va annullato a mano."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Not cancelled: OpenMES has already finished work order %(order)s."
+msgstr ""
+"Non annullato: OpenMES ha già completato l'ordine di lavoro %(order)s."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Not merged: %(error)s"
+msgstr "Unione non eseguita: %(error)s"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Not merged: OpenMES did not confirm; try again."
+msgstr "Unione non eseguita: OpenMES non ha confermato; riprovare."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"Not merged: production of %(order)s has started or finished in OpenMES."
+msgstr ""
+"Unione non eseguita: la produzione di %(order)s è iniziata o terminata in "
+"OpenMES."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"Nothing was cancelled, because OpenMES could not be asked. Some work orders "
+"may still be on hold there: cancel again once OpenMES is reachable. "
+"%(error)s"
+msgstr ""
+"Non è stato annullato nulla perché non è stato possibile interrogare "
+"OpenMES. Alcuni ordini di lavoro potrebbero essere ancora bloccati: "
+"annullare di nuovo quando OpenMES è raggiungibile. %(error)s"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Nothing was cancelled, because OpenMES could not be asked: %(error)s"
+msgstr ""
+"Non è stato annullato nulla perché non è stato possibile interrogare "
+"OpenMES: %(error)s"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES did not cancel work order %(order)s. Nothing was cancelled and the "
+"orders put on hold are released."
+msgstr ""
+"OpenMES non ha annullato l'ordine di lavoro %(order)s. Non è stato annullato"
+" nulla e gli ordini bloccati sono stati sbloccati."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "OpenMES has already finished work order %(order)s."
+msgstr "OpenMES ha già completato l'ordine di lavoro %(order)s."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES work order %(order)s is in production: it is on hold until a manager"
+" decides on the cancellation."
+msgstr ""
+"L'ordine di lavoro OpenMES %(order)s è in produzione: resta bloccato finché "
+"un responsabile decide sull'annullamento."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES work orders %(orders)s are in production. Open each one and press "
+"Cancel in OpenMES."
+msgstr ""
+"Gli ordini di lavoro OpenMES %(orders)s sono in produzione. Aprirli uno per "
+"uno e premere Annulla in OpenMES."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES work orders %(orders)s are open: use Cancel on the manufacturing "
+"order, which waits for OpenMES to confirm."
+msgstr ""
+"Gli ordini di lavoro OpenMES %(orders)s sono aperti: usare Annulla "
+"sull'ordine di produzione, che attende la conferma di OpenMES."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Production started: it needs to be cancelled"
+msgstr "Produzione iniziata: va annullata"
+
+#. module: openmes_connector
+#: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_cancellation__state__releasing
+msgid "Releasing"
+msgstr "Sblocco in corso"
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__user_id
+msgid "Requested by"
+msgstr "Richiesto da"
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__root_order_ids
+msgid "Root Order"
+msgstr "Ordine principale"
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__root_production_ids
+msgid "Root Production"
+msgstr "Produzione principale"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"Sale order %(order)s was cancelled. This manufacturing order was not "
+"cancelled (%(reason)s): cancel it if it is no longer needed."
+msgstr ""
+"L'ordine di vendita %(order)s è stato annullato. Questo ordine di produzione"
+" non è stato annullato (%(reason)s): annullarlo se non serve più."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Sale order cancelled: cancel this production?"
+msgstr "Vendita annullata: annullare questa produzione?"
+
+#. module: openmes_connector
+#: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form_cancelling
+msgid ""
+"The order is put on hold in OpenMES and its cancellation is requested. "
+"Continue?"
+msgstr ""
+"L'ordine viene bloccato in OpenMES e ne viene richiesto l'annullamento. "
+"Continuare?"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "This order is already waiting for OpenMES to confirm its cancellation."
+msgstr "Questo ordine è già in attesa che OpenMES confermi l'annullamento."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Unexpected answer from OpenMES."
+msgstr "Risposta inattesa da OpenMES."
+
+#. module: openmes_connector
+#: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_cancellation__state__waiting
+msgid "Waiting for OpenMES"
+msgstr "In attesa di OpenMES"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "already being cancelled"
+msgstr "già in annullamento"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "also needed by another order"
+msgstr "serve anche a un altro ordine"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "not started: cancelled with this order"
+msgstr "non iniziato: annullato insieme a questo ordine"

@@ -7,7 +7,7 @@ from odoo.tests import tagged
 from odoo.tests.common import new_test_user
 from odoo.tools import float_round
 
-from .common import FakeResponse, OpenmesCase, import_report
+from .common import REQUEST_PATH, FakeMes, FakeResponse, OpenmesCase, import_report
 
 
 @tagged("post_install", "-at_install")
@@ -225,8 +225,9 @@ class TestManufacturingOrders(OpenmesCase):
         self._sent(line_wo, mes_status="PENDING")
         order.order_line.product_uom_qty = 8
         self.assertEqual((line_wo.state, line_wo.planned_qty), ("to_send", 8))
-        order._action_cancel()
-        self.assertTrue(line_wo.pending_cancel)
+        with patch(REQUEST_PATH, side_effect=FakeMes(line_wo)):
+            order._action_cancel()
+        self.assertEqual(line_wo.state, "cancelled")
 
     def test_source_constraint(self):
         production = self._create_mo(self.bun, 1)
@@ -335,7 +336,7 @@ class TestManufacturingOrders(OpenmesCase):
 
     def test_cancel_unsent_is_local(self):
         production = self._create_mo(self.bun, 10)
-        with self.mock_openmes():
+        with self.mock_openmes(FakeResponse(404, {"message": "Not found"})):
             production.action_cancel()
         self.assertEqual(production.openmes_work_order_ids.state, "cancelled")
 
@@ -343,7 +344,7 @@ class TestManufacturingOrders(OpenmesCase):
         production = self._create_mo(self.bun, 10)
         work_order = production.openmes_work_order_ids
         self._sent(work_order, mes_status="PENDING")
-        production.action_cancel()
+        work_order._openmes_queue_cancellation()
         self.assertTrue(work_order.pending_cancel)
         self.assertIn("is being sent to OpenMES", self._messages(production))
         response = FakeResponse(200, {"data": {"result": "cancelled", "work_order": {"id": 77}}})
@@ -360,7 +361,7 @@ class TestManufacturingOrders(OpenmesCase):
         production = self._create_mo(self.bun, 10)
         work_order = production.openmes_work_order_ids
         self._sent(work_order)
-        production.action_cancel()
+        work_order._openmes_queue_cancellation()
         response = FakeResponse(202, {"data": {"result": "change_requested", "change_request_id": 12,
                                                "change_request": {"status": "SUBMITTED"}}})
         with self.mock_openmes(response):
@@ -373,8 +374,8 @@ class TestManufacturingOrders(OpenmesCase):
         work_orders = [p.openmes_work_order_ids for p in productions]
         for work_order in work_orders:
             self._sent(work_order)
-        for production in productions:
-            production.action_cancel()
+        for work_order in work_orders:
+            work_order._openmes_queue_cancellation()
 
         def boom(*args, **kwargs):
             raise requests.ConnectionError("down")
@@ -496,9 +497,11 @@ class TestManufacturingOrders(OpenmesCase):
         production = self._create_mo(self.bun, 10)
         work_order = production.openmes_work_order_ids
         self._sent(work_order)
-        production.action_cancel()
-        work_order.pending_cancel = False
-        self._pull(self._done_row(work_order, 10))
+        with patch(REQUEST_PATH, side_effect=FakeMes(work_order)):
+            production.action_cancel()
+        self.assertEqual(production.state, "cancel")
+        # A late webhook still saying DONE (the status feed has nothing open to read).
+        work_order._openmes_apply_status(self._done_row(work_order, 10))
         self.assertEqual(production.state, "cancel")
         self.assertFalse(work_order.last_error)
 
@@ -813,17 +816,17 @@ class TestManufacturingOrders(OpenmesCase):
         production = self._create_mo(self.bun, 10)
         work_order = production.openmes_work_order_ids
         self._sent(work_order, mes_status="PENDING")
-        production.action_cancel()
-        self.assertTrue(work_order.pending_cancel)
         with self.assertRaises(UserError):
             production.unlink()
-        work_order.write({"pending_cancel": False, "state": "cancelled", "mes_status": "CANCELLED"})
+        with patch(REQUEST_PATH, side_effect=FakeMes(work_order)):
+            production.action_cancel()
         production.unlink()
         self.assertFalse(work_order.exists())
 
     def test_mo_with_unsent_work_order_can_be_deleted(self):
         production = self._create_mo(self.bun, 10)
-        production.action_cancel()
+        with self.mock_openmes(FakeResponse(404, {"message": "Not found"})):
+            production.action_cancel()
         production.unlink()
         self.assertFalse(production.exists())
 

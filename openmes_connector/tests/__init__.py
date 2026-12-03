@@ -16,4 +16,4 @@ from . import test_workstations
 from . import test_material_lots
 from . import test_mo_cost
 from . import test_alerts
-from . import test_cancel_linked
+from . import test_cancellation

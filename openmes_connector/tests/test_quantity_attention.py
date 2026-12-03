@@ -117,7 +117,7 @@ class TestQuantityAttention(OpenmesCase):
         work_order = self._work_order(60)
         order = work_order.sale_order_id
         self._with_change_request(work_order, cr_id=12, kind="CANCEL", mes_qty=60)
-        order._action_cancel()
+        work_order._openmes_queue_cancellation()
         work_order.pending_cancel = False  # the cancellation was sent as a request
         self._pull_change_requests(self._page([self._cr_row(12, kind="CANCEL", reason="Already packed", proposed=None)]))
         activity = self._activities(order)

@@ -227,7 +227,7 @@ class TestWorkOrders(OpenmesCase):
         order = self._confirmed_order()
         sent, unsent = order.openmes_work_order_ids.sorted("id")
         self._sent(sent)
-        order._action_cancel()
+        order.openmes_work_order_ids._openmes_queue_cancellation()
         self.assertEqual(unsent.state, "cancelled")
         self.assertTrue(sent.pending_cancel)
         self.assertEqual(sent.state, "sent")
@@ -237,7 +237,7 @@ class TestWorkOrders(OpenmesCase):
         order.action_confirm()
         work_order = order.openmes_work_order_ids
         self._sent(work_order, mes_status="PENDING")
-        order._action_cancel()
+        order.openmes_work_order_ids._openmes_queue_cancellation()
         response = FakeResponse(200, {"data": {"result": "cancelled", "work_order": {"id": 77, "status": "CANCELLED"}}})
         with self.mock_openmes(response) as calls:
             self.env["openmes.work.order"]._cron_openmes_send()
@@ -255,7 +255,7 @@ class TestWorkOrders(OpenmesCase):
         order.action_confirm()
         work_order = order.openmes_work_order_ids
         self._sent(work_order)
-        order._action_cancel()
+        order.openmes_work_order_ids._openmes_queue_cancellation()
         # OpenMES answers 202 Accepted: the cancellation waits for a manager.
         response = FakeResponse(202, {"data": {
             "result": "change_requested", "change_request_id": 12,
@@ -274,7 +274,7 @@ class TestWorkOrders(OpenmesCase):
         order.action_confirm()
         work_order = order.openmes_work_order_ids
         self._sent(work_order)
-        order._action_cancel()
+        order.openmes_work_order_ids._openmes_queue_cancellation()
         with self.mock_openmes(FakeResponse(409, {"message": "Work order is already DONE."})):
             self.env["openmes.work.order"]._cron_openmes_send()
         self.assertFalse(work_order.pending_cancel)
@@ -286,7 +286,7 @@ class TestWorkOrders(OpenmesCase):
         order.action_confirm()
         work_order = order.openmes_work_order_ids
         self._sent(work_order)
-        order._action_cancel()
+        order.openmes_work_order_ids._openmes_queue_cancellation()
 
         def boom(*args, **kwargs):
             raise requests.ConnectionError("down")

@@ -2,6 +2,8 @@ import json
 from contextlib import contextmanager
 from unittest.mock import patch
 
+import requests
+
 from odoo.tests.common import TransactionCase
 
 REQUEST_PATH = "odoo.addons.openmes_connector.models.openmes_client.requests.request"
@@ -32,6 +34,57 @@ def import_report(imported=0, updated=0, skipped=0, errors=None, status=None, re
 
 def lines_page(rows, next_cursor=None):
     return FakeResponse(200, {"data": rows, "meta": {"next_cursor": next_cursor}})
+
+
+class FakeMes:
+    """The work orders OpenMES knows, answering hold / release / cancel / show."""
+
+    def __init__(self, work_orders):
+        self.orders = {
+            w.name: {"status": "PENDING", "steps": ["PENDING"], "held": False, "requests": []}
+            for w in work_orders
+        }
+        self.calls = []
+        self.down = set()
+
+    def set(self, record, **vals):
+        self.orders[record.openmes_work_order_ids.name if record._name != "openmes.work.order"
+                    else record.name].update(vals)
+
+    def get(self, record):
+        return self.orders[record.openmes_work_order_ids.name]
+
+    def __call__(self, method, url, **kwargs):
+        path = url.split("/work-orders/")[1].split("/")
+        name, action = path[0], path[1] if len(path) > 1 else "show"
+        self.calls.append((action, name))
+        if action in self.down:
+            raise requests.ConnectionError("down")
+        order = self.orders[name]
+        status = order["status"]
+        summary = {"id": 1, "order_no": name, "status": status}
+        started = status not in ("PENDING", "ACCEPTED") or any(s in ("IN_PROGRESS", "DONE") for s in order["steps"])
+        if action == "show":
+            return FakeResponse(200, {"data": dict(
+                summary, produced_qty=0, change_requests=order["requests"],
+                operations=[{"step_number": i, "name": f"Step {i}", "status": s}
+                            for i, s in enumerate(order["steps"], 1)])})
+        if action == "hold":
+            if status in ("DONE", "CANCELLED"):
+                return FakeResponse(200, {"data": {"result": "finished", "work_order": summary}})
+            if started and kwargs["json"]["only_if_not_started"]:
+                return FakeResponse(200, {"data": {"result": "started", "work_order": summary}})
+            order["held"] = True
+            return FakeResponse(200, {"data": {"result": "held", "work_order": summary}})
+        if action == "release":
+            order["held"] = False
+            return FakeResponse(200, {"data": {"result": "released", "work_order": summary}})
+        if started:
+            order["requests"] = [{"id": 5, "status": "SUBMITTED"}]
+            return FakeResponse(202, {"data": {"result": "change_requested", "change_request_id": 5,
+                                               "change_request": {"status": "SUBMITTED"}}})
+        order.update(status="CANCELLED", held=False)
+        return FakeResponse(200, {"data": {"result": "cancelled", "work_order": summary}})
 
 
 class OpenmesCase(TransactionCase):

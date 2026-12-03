@@ -1,6 +1,6 @@
 {
     "name": "OpenMES Connector",
-    "version": "18.0.1.3.0",
+    "version": "18.0.1.4.0",
     "category": "Manufacturing",
     "summary": "Send Odoo sale orders or manufacturing orders to OpenMES as work orders and get status, "
     "change requests, settlements and stock documents back",
@@ -16,6 +16,7 @@
         "data/ir_cron.xml",
         "data/openmes_alert_data.xml",
         "views/openmes_work_order_views.xml",
+        "views/openmes_cancellation_views.xml",
         "views/openmes_sync_log_views.xml",
         "views/product_template_views.xml",
         "views/sale_order_views.xml",
