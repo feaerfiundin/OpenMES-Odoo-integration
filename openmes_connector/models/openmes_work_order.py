@@ -642,9 +642,19 @@ class OpenmesWorkOrder(models.Model):
             if updated < self.mes_updated_at:
                 # Out of order (a retried webhook, a re-read): a newer state is applied already.
                 return
+        status = row.get("status")
+        if (
+            updated
+            and updated == self.mes_updated_at
+            and self.mes_status in MES_TERMINAL_STATUSES
+            and status
+            and status not in MES_TERMINAL_STATUSES
+        ):
+            # Timestamps have whole seconds: the last progress event and the
+            # completion can share one and arrive in either order.
+            return
         if updated and updated != self.mes_updated_at:
             vals["mes_updated_at"] = updated
-        status = row.get("status")
         if status in dict(MES_STATUSES) and status != self.mes_status:
             vals["mes_status"] = status
         if row.get("id") and int(row["id"]) != self.mes_id:

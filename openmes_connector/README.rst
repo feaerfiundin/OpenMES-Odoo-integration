@@ -34,6 +34,12 @@ Features
   this at once; once the order is in production it becomes a change request
   that a manager approves or rejects in OpenMES — the decision comes back to
   Odoo and is posted on the sale order (or MO).
+* **Cancelling an MO** also cancels the MOs generated for its components,
+  level by level. Odoo first asks OpenMES for the status of each of them and of
+  every production step, and cancels only those nobody has started and no other
+  order needs. The others, including any whose state could not be read, stay
+  open and are listed in a To-Do on the cancelled MO. Merging or splitting MOs
+  does not do this.
 * **Production feedback**: the OpenMES status, planned and produced quantity
   and completion time are pulled back every 15 minutes (one request for all
   statuses) and posted on the sale order (or MO) chatter.
