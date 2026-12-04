@@ -11,6 +11,7 @@ from .openmes_client import (
     OpenmesApiError,
     parse_iso_datetime,
 )
+from .openmes_work_order import in_user_lang
 
 _logger = logging.getLogger(__name__)
 
@@ -165,7 +166,7 @@ class ResConfigSettings(models.TransientModel):
         }
 
     def _openmes_log_summary(self, log):
-        operation = dict(log._fields["operation"].selection)[log.operation]
+        operation = dict(log._fields["operation"]._description_selection(in_user_lang(log).env))[log.operation]
         if log.state == "failed" and log.message and not log.sent_count:
             return f"{operation}: {log.message}"
         if log.operation == "lines":

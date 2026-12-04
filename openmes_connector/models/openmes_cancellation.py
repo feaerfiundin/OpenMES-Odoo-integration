@@ -19,7 +19,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 from .openmes_client import CONCURRENCY_ERRORS, OpenmesApiError
-from .openmes_work_order import MES_TERMINAL_STATUSES
+from .openmes_work_order import MES_TERMINAL_STATUSES, in_user_lang
 from .openmes_work_order_attention import TODO_ACTIVITY
 
 _logger = logging.getLogger(__name__)
@@ -416,7 +416,7 @@ class OpenmesCancellation(models.Model):
     def _describe(self, work_order):
         """One line on a work order and every one of its steps, from OpenMES."""
         data = work_order._openmes_cancel_client()._get_work_order_progress(work_order.name)
-        statuses = dict(work_order._fields["mes_status"]._description_selection(self.env))
+        statuses = dict(work_order._fields["mes_status"]._description_selection(in_user_lang(work_order).env))
         step_statuses = {
             "PENDING": _("Pending"), "READY": _("Ready"), "IN_PROGRESS": _("In progress"),
             "DONE": _("Done"), "SKIPPED": _("Skipped"),
@@ -692,7 +692,7 @@ class MrpProduction(models.Model):
             blocker, details = report.get(production.id, (False, []))
             label = "%s (%s, %g %s)" % (
                 production.name, production.product_id.display_name, production.product_qty,
-                production.product_uom_id.name)
+                in_user_lang(production.product_uom_id).name)
             if production in cancel:
                 outcome = _("not started: cancelled with this order")
             else:

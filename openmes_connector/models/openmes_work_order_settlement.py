@@ -15,7 +15,7 @@ from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 
 from .openmes_client import OpenmesApiError
-from .openmes_work_order import MAX_AUTO_ATTEMPTS
+from .openmes_work_order import MAX_AUTO_ATTEMPTS, in_user_lang
 from .openmes_work_order_attention import _qty_str
 
 _logger = logging.getLogger(__name__)
@@ -336,7 +336,7 @@ class OpenmesWorkOrder(models.Model):
             "%(currency)s (%(unit)s %(currency)s per unit), %(count)s material(s) consumed.",
             order=self.name,
             scrap=_qty_str(self.scrap_qty, self.product_id.uom_id.rounding),
-            uom=self.product_uom_id.name,
+            uom=in_user_lang(self.product_uom_id).name,
             total="%.2f" % self.settlement_total_cost,
             unit="%.4f" % self.settlement_cost_per_unit,
             currency=currency,

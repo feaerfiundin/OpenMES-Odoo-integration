@@ -48,6 +48,12 @@ BUSY_RETRY_DELAY = timedelta(seconds=60)
 EXTERNAL_SYSTEM = "odoo"
 
 
+def in_user_lang(record):
+    """The record in the language ``_()`` writes in. Crons and webhooks have none
+    in context, which would leave state labels and unit names in English."""
+    return record.with_context(lang=record.env.context.get("lang") or record.env.user.sudo().lang)
+
+
 class OpenmesWorkOrder(models.Model):
     _name = "openmes.work.order"
     _description = "OpenMES Work Order"
@@ -391,7 +397,7 @@ class OpenmesWorkOrder(models.Model):
                         "a manager approves it in OpenMES.",
                         order=self.name,
                         qty=self.planned_qty,
-                        uom=self.product_uom_id.name,
+                        uom=in_user_lang(self.product_uom_id).name,
                     )
                 )
             return
@@ -679,10 +685,11 @@ class OpenmesWorkOrder(models.Model):
                 _(
                     "OpenMES work order %(order)s is now %(status)s (produced %(produced)s of %(planned)s %(uom)s).",
                     order=self.name,
-                    status=dict(MES_STATUSES)[self.mes_status],
+                    status=dict(in_user_lang(self)._fields["mes_status"]._description_selection(
+                        in_user_lang(self).env))[self.mes_status],
                     produced=self.produced_qty,
                     planned=self.mes_planned_qty or self.planned_qty,
-                    uom=self.product_uom_id.name,
+                    uom=in_user_lang(self.product_uom_id).name,
                 )
             )
         if vals.get("mes_status") == "DONE" and self.production_id:
@@ -776,7 +783,7 @@ class OpenmesWorkOrder(models.Model):
                         "not mark the manufacturing order as done: %(error)s",
                         order=record.name,
                         qty=record.produced_qty,
-                        uom=record.product_uom_id.name,
+                        uom=in_user_lang(record.product_uom_id).name,
                         error=error,
                     )
                 )
@@ -791,7 +798,7 @@ class OpenmesWorkOrder(models.Model):
                     "Marked as done with %(qty)s %(uom)s produced in OpenMES (work order %(order)s); "
                     "the rest is in backorder %(backorder)s.",
                     qty=qty,
-                    uom=uom.name,
+                    uom=in_user_lang(uom).name,
                     order=record.name,
                     backorder=", ".join(backorder.mapped("name")),
                 )
@@ -799,7 +806,7 @@ class OpenmesWorkOrder(models.Model):
                 message = _(
                     "Marked as done with %(qty)s %(uom)s produced in OpenMES (work order %(order)s).",
                     qty=qty,
-                    uom=uom.name,
+                    uom=in_user_lang(uom).name,
                     order=record.name,
                 )
             if production.lot_producing_id:

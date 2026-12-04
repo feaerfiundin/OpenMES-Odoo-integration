@@ -16,7 +16,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, float_round
 
-from .openmes_work_order import CHANGE_REQUEST_OPEN
+from .openmes_work_order import CHANGE_REQUEST_OPEN, in_user_lang
 
 _logger = logging.getLogger(__name__)
 
@@ -118,7 +118,7 @@ class OpenmesWorkOrder(models.Model):
                     order=record.name,
                     new=_qty_str(new, rounding),
                     old=_qty_str(old, rounding),
-                    uom=record.product_uom_id.name,
+                    uom=in_user_lang(record.product_uom_id).name,
                 )
             )
         return self._notify(_("OpenMES quantity accepted on %(count)s work order(s).", count=len(todo)), "success")
@@ -177,7 +177,7 @@ class OpenmesWorkOrder(models.Model):
     def _openmes_rejection_texts(self, row):
         self.ensure_one()
         rounding = self.product_id.uom_id.rounding
-        uom = self.product_uom_id.name
+        uom = in_user_lang(self.product_uom_id).name
         reason = row.get("rejection_reason") or self.env._("no reason given")
         mes_qty = _qty_str(self.mes_planned_qty or self.planned_qty, rounding)
         if self.change_request_type == "CANCEL":
@@ -225,7 +225,7 @@ class OpenmesWorkOrder(models.Model):
             produced=_qty_str(self.produced_qty, rounding),
             planned=_qty_str(self.planned_qty, rounding),
             diff=("+" if over else "-") + _qty_str(abs(diff), rounding),
-            uom=self.product_uom_id.name,
+            uom=in_user_lang(self.product_uom_id).name,
         )
         return summary, text
 
@@ -239,7 +239,7 @@ class OpenmesWorkOrder(models.Model):
             "assign the serial numbers and mark it as done.",
             order=self.name,
             qty=_qty_str(self.produced_qty, self.product_id.uom_id.rounding),
-            uom=self.product_uom_id.name,
+            uom=in_user_lang(self.product_uom_id).name,
             product=production.product_id.display_name,
             production=production.name,
         )
@@ -253,7 +253,7 @@ class OpenmesWorkOrder(models.Model):
             "(OpenMES does not report serial numbers). OpenMES produced %(qty)s %(uom)s in work order "
             "%(order)s.",
             qty=_qty_str(self.produced_qty, self.product_id.uom_id.rounding),
-            uom=self.product_uom_id.name,
+            uom=in_user_lang(self.product_uom_id).name,
             order=self.name,
         )
         self.last_error = message

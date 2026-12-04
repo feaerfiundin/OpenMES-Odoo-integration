@@ -17,3 +17,4 @@ from . import test_material_lots
 from . import test_mo_cost
 from . import test_alerts
 from . import test_cancellation
+from . import test_message_lang

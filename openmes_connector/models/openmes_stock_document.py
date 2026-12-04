@@ -22,6 +22,7 @@ from odoo.exceptions import AccessError, RedirectWarning, UserError
 from odoo.tools import float_compare, float_round
 
 from .openmes_client import OpenmesApiError, parse_iso_datetime
+from .openmes_work_order import in_user_lang
 
 _logger = logging.getLogger(__name__)
 
@@ -728,7 +729,7 @@ class OpenmesStockDocumentLine(models.Model):
                     "Unit “%(unit)s” does not match the unit of “%(product)s” (%(uom)s); units are not converted.",
                     unit=self.unit_of_measure,
                     product=code,
-                    uom=uom.name,
+                    uom=in_user_lang(uom).name,
                 )
             )
         qty = float_round(self.quantity, precision_rounding=uom.rounding)

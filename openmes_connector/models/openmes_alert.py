@@ -19,6 +19,8 @@ from markupsafe import Markup, escape
 
 from odoo import _, api, models
 
+from .openmes_work_order import in_user_lang
+
 FINGERPRINT_PARAM = "openmes_connector.alert_fingerprint"
 MAX_LISTED = 30
 
@@ -69,7 +71,7 @@ class OpenmesAlert(models.AbstractModel):
             "ORDER BY company_id, operation, id DESC"
         )
         latest = Log.browse([row[0] for row in self.env.cr.fetchall()])
-        labels = dict(Log._fields["operation"]._description_selection(self.env))
+        labels = dict(Log._fields["operation"]._description_selection(in_user_lang(Log).env))
         for log in latest.filtered(lambda l: l.state != "success").sorted("id"):
             problems.append(_(
                 "Sync %(operation)s (%(company)s): %(message)s",
