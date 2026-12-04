@@ -134,11 +134,22 @@ class OpenmesWorkOrder(models.Model):
             lambda w: w.source_type == "sale_line" and w._openmes_is_live() and not w.cancelling
         )
         orders._openmes_lock_for_cancel()
-        for work_order in orders:
-            held = self.env["openmes.cancellation"]._hold(work_order)
-            if held != "held":
-                raise UserError(_("OpenMES has already finished work order %(order)s.", order=work_order.name))
-            self.env["openmes.cancellation"].sudo()._start(root_orders=work_order)
+        Cancellation = self.env["openmes.cancellation"]
+        held = orders.browse()
+        try:
+            for work_order in orders:
+                if Cancellation._hold(work_order) != "held":
+                    raise UserError(_("OpenMES has already finished work order %(order)s.", order=work_order.name))
+                held |= work_order
+        except OpenmesApiError as exc:
+            Cancellation._release(held)
+            raise UserError(_("Nothing was cancelled, because OpenMES could not be asked: %(error)s",
+                              error=str(exc))) from exc
+        except UserError:
+            Cancellation._release(held)
+            raise
+        for work_order in held:
+            Cancellation.sudo()._start(root_orders=work_order)
         return True
 
 
@@ -159,6 +170,7 @@ class OpenmesCancellation(models.Model):
     root_order_ids = fields.Many2many("openmes.work.order", "openmes_cancel_root_wo_rel")
     child_order_ids = fields.Many2many("openmes.work.order", "openmes_cancel_child_wo_rel")
     sale_order_id = fields.Many2one("sale.order", ondelete="cascade")
+    last_error = fields.Text(readonly=True)
 
     # ── Holding ──────────────────────────────────────────────────────────────
 
@@ -195,8 +207,20 @@ class OpenmesCancellation(models.Model):
                 work_order.last_error = str(exc)
                 failed |= work_order
             else:
-                work_order.cancelling = False
+                work_order.write({"cancelling": False, "last_error": False})
         return failed
+
+    @api.model
+    def _release_later(self, work_orders):
+        """Keep trying to release holds that could not be released now."""
+        if not work_orders:
+            return
+        work_orders.sudo().write({"cancelling": True})
+        self.sudo().create({
+            "state": "releasing",
+            "company_id": work_orders[0].company_id.id,
+            "root_order_ids": [(6, 0, work_orders.ids)],
+        })
 
     # ── Running a cancellation ───────────────────────────────────────────────
 
@@ -237,6 +261,8 @@ class OpenmesCancellation(models.Model):
                 raise
             except Exception:
                 _logger.exception("OpenMES cancellation %s could not be advanced", record.id)
+                self.env.invalidate_all()
+                record.last_error = _("Unexpected error; see the server log.")
 
     def _advance(self):
         self.ensure_one()
@@ -247,8 +273,10 @@ class OpenmesCancellation(models.Model):
         # skips it: it is not waiting for anything any more.
         orders.filtered(lambda w: w.state == "cancelled" and w.cancelling)._openmes_mark_cancelled()
         if self.state == "releasing":
-            if not self._release(self.root_order_ids | self.child_order_ids):
+            failed = self._release(self.root_order_ids | self.child_order_ids)
+            if not failed:
                 self.state = "rejected"
+            self._record_problems(failed)
             return
         # Without a decision on the requested orders, nothing else is cancelled.
         confirmed = True
@@ -258,13 +286,22 @@ class OpenmesCancellation(models.Model):
                 return self._refuse(work_order)
             confirmed &= outcome == "cancelled"
         if not confirmed:
+            self._record_problems(orders)
             return
         for work_order in self.child_order_ids.filtered(lambda w: w.state != "cancelled"):
             if self._ask_cancel(work_order) != "cancelled":
                 confirmed = False
-        self._cancel_confirmed_documents()
-        if confirmed:
+        problems = self._cancel_confirmed_documents()
+        if confirmed and not problems:
             self.state = "done"
+        self._record_problems(orders, problems)
+
+    def _record_problems(self, work_orders, problems=()):
+        """What keeps this cancellation from finishing, for the problem alerts.
+        Waiting for a manager's decision is not a problem."""
+        errors = ["%s: %s" % (w.name, w.last_error) for w in work_orders
+                  if w.state != "cancelled" and w.last_error]
+        self.last_error = "\n".join(list(problems) + errors) or False
 
     def _ask_cancel(self, work_order):
         """``cancelled``, ``waiting`` or ``refused``."""
@@ -274,6 +311,7 @@ class OpenmesCancellation(models.Model):
         try:
             if requested:
                 data = client._get_work_order_progress(work_order.name)
+                work_order.last_error = False
                 if data.get("status") in ("CANCELLED", "REJECTED"):
                     work_order._openmes_mark_cancelled()
                     return "cancelled"
@@ -318,19 +356,49 @@ class OpenmesCancellation(models.Model):
         work_order.last_error = _("Unexpected answer from OpenMES to the cancellation.")
         return "waiting"
 
-    def _cancel_confirmed_documents(self):
-        """Cancel the documents whose work orders OpenMES has all cancelled."""
+    def _cancel_document(self, record):
+        """Cancel a document OpenMES agreed to. Returns why it could not be done:
+        OpenMES cannot be undone, so the attempt is repeated instead of raised."""
+        try:
+            with self.env.cr.savepoint():
+                record.openmes_cancelling = False
+                record.with_context(**{CONFIRMED: True})._action_cancel()
+        except CONCURRENCY_ERRORS:
+            raise
+        except Exception as exc:
+            self.env.invalidate_all()
+            if isinstance(exc, UserError):
+                reason = str(exc.args[0]) if exc.args else str(exc)
+            else:
+                _logger.exception("%s %s could not be cancelled after OpenMES", record._name, record.id)
+                reason = _("Unexpected error; see the server log.")
+            problem = _(
+                "OpenMES cancelled, but Odoo could not cancel %(document)s: %(error)s",
+                document=record.display_name, error=reason)
+            if problem not in (self.last_error or ""):
+                record.message_post(body=problem)
+            return problem
+        return False
+
+    def _cancel_confirmed_documents(self, productions=None):
+        """Cancel the documents whose work orders OpenMES has all cancelled.
+        Returns the problems met."""
         children = self.child_production_ids
         before = children.activity_ids
-        for production in self.root_production_ids | self.child_production_ids:
+        problems = []
+        if productions is None:
+            productions = self.root_production_ids | children
+        for production in productions:
             if production.state in ("done", "cancel"):
                 production.openmes_cancelling = False
                 continue
             if any(w._openmes_is_live() or w.cancelling for w in production.openmes_work_order_ids):
                 continue
-            production.openmes_cancelling = False
-            production.with_context(**{CONFIRMED: True})._action_cancel()
-            production.message_post(body=_("Cancelled: OpenMES confirmed it."))
+            problem = self._cancel_document(production)
+            if problem:
+                problems.append(problem)
+            else:
+                production.message_post(body=_("Cancelled: OpenMES confirmed it."))
         # Odoo asks the owners of the component orders to react to the parent's
         # cancellation; nothing is left to do on those cancelled with it.
         children.invalidate_recordset(["activity_ids"])
@@ -338,13 +406,16 @@ class OpenmesCancellation(models.Model):
         (children.filtered(lambda p: p.state == "cancel").activity_ids - before).filtered(
             lambda a: a.automated and a.activity_type_id == warning
         ).unlink()
-        for work_order in self.root_order_ids.filtered(lambda w: w.state == "cancelled"):
+        # Not repeated while a document that failed is being tried again.
+        for work_order in self.root_order_ids.filtered(lambda w: w.state == "cancelled" and not problems):
             work_order._post_on_source(_("OpenMES work order %(order)s was cancelled.", order=work_order.name))
         sale = self.sale_order_id
         orders = self.root_order_ids | self.child_order_ids
         if sale and sale.openmes_cancelling and not orders.filtered(lambda w: w.state != "cancelled"):
-            sale.openmes_cancelling = False
-            sale.with_context(**{CONFIRMED: True})._action_cancel()
+            problem = self._cancel_document(sale)
+            if problem:
+                problems.append(problem)
+        return problems
 
     def _refuse(self, work_order):
         """The requested cancellation was turned down: put everything back."""
@@ -354,15 +425,24 @@ class OpenmesCancellation(models.Model):
         (self.root_production_ids | self.child_production_ids).openmes_cancelling = False
         if self.sale_order_id:
             self.sale_order_id.openmes_cancelling = False
-        record = self.root_production_ids[:1] or work_order._source_document()
+        cancelled = orders.filtered(lambda w: w.state == "cancelled")
+        if cancelled:
+            self._cancel_confirmed_documents(self.root_production_ids)
+        record = work_order.production_id or work_order._source_document()
+        note = _(
+            "OpenMES did not cancel work order %(order)s. Nothing was cancelled and the orders "
+            "put on hold are released.", order=work_order.name)
+        if cancelled:
+            note = _(
+                "OpenMES did not cancel work order %(order)s. Work orders %(cancelled)s were already "
+                "cancelled; the others put on hold are released.",
+                order=work_order.name, cancelled=", ".join(cancelled.mapped("name")))
         record.sudo().activity_schedule(
             TODO_ACTIVITY,
             user_id=self.user_id.id,
             openmes_until_cancelled=True,
             summary=_("Cancellation refused by OpenMES"),
-            note=Markup("<p>%s</p>") % _(
-                "OpenMES did not cancel work order %(order)s. Nothing was cancelled and the orders "
-                "put on hold are released.", order=work_order.name),
+            note=Markup("<p>%s</p>") % note,
         )
 
     # ── Checking the component orders ────────────────────────────────────────
@@ -479,7 +559,7 @@ class MrpProduction(models.Model):
                 orders=", ".join(cancelling.mapped("name"))))
 
     def _action_cancel(self):
-        if not self.env.context.get(CONFIRMED):
+        if not (self.env.su and self.env.context.get(CONFIRMED)):
             live = self._openmes_live_orders()
             if live:
                 raise UserError(_(
@@ -510,26 +590,56 @@ class MrpProduction(models.Model):
 
     def action_merge(self):
         live = self._openmes_live_orders()
-        if live:
-            Cancellation = self.env["openmes.cancellation"]
-            live._openmes_lock_for_cancel()
-            held = live.browse()
+        if not live:
+            return super().action_merge()
+        # OpenMES cannot be undone: everything that can refuse the merge comes first.
+        self.check_access("write")
+        self.check_access("create")
+        self._pre_action_split_merge_hook(merge=True)
+        Cancellation = self.env["openmes.cancellation"]
+        live._openmes_lock_for_cancel()
+        held = live.browse()
+        try:
             for work_order in live:
-                try:
-                    result = Cancellation._hold(work_order, only_if_not_started=True)
-                except OpenmesApiError as exc:
-                    Cancellation._release(held)
-                    raise UserError(_("Not merged: %(error)s", error=str(exc))) from exc
+                result = Cancellation._hold(work_order, only_if_not_started=True)
                 if result != "held":
-                    Cancellation._release(held)
                     raise UserError(_(
                         "Not merged: production of %(order)s has started or finished in OpenMES.",
                         order=work_order.name))
                 held |= work_order
-            for work_order in held:
-                if Cancellation._ask_cancel(work_order) != "cancelled":
-                    raise UserError(_("Not merged: OpenMES did not confirm; try again."))
-        return super().action_merge()
+        except OpenmesApiError as exc:
+            Cancellation._release(held)
+            raise UserError(_("Not merged: %(error)s", error=str(exc))) from exc
+        except UserError:
+            Cancellation._release(held)
+            raise
+        problem = False
+        for work_order in held:
+            if Cancellation._ask_cancel(work_order) != "cancelled":
+                problem = _("Not merged: OpenMES did not confirm; try again.")
+                break
+        if not problem:
+            try:
+                with self.env.cr.savepoint():
+                    return super().action_merge()
+            except UserError as exc:
+                self.env.invalidate_all()
+                problem = _("Not merged: %(error)s", error=str(exc.args[0]) if exc.args else str(exc))
+        cancelled = held.filtered(lambda w: w.state == "cancelled")
+        Cancellation._release_later(Cancellation._release(held - cancelled))
+        if not cancelled:
+            raise UserError(problem)
+        # Raising would make Odoo forget what OpenMES has already cancelled.
+        problem += " " + _(
+            "OpenMES had already cancelled work orders %(orders)s: send them again from the work "
+            "order if still needed.", orders=", ".join(cancelled.mapped("name")))
+        for production in self:
+            production.message_post(body=problem)
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {"message": problem, "type": "danger", "sticky": True},
+        }
 
     # ── Cancelling ───────────────────────────────────────────────────────────
 
@@ -540,6 +650,8 @@ class MrpProduction(models.Model):
         res = True
         if self - managed:
             res = super(MrpProduction, self - managed).action_cancel()
+        # Checked before anything: what follows works as superuser and calls OpenMES.
+        managed.check_access("write")
         managed._openmes_check_not_cancelling()
         if managed:
             return managed._openmes_cancel() or res
@@ -616,12 +728,7 @@ class MrpProduction(models.Model):
             raise UserError(_("Nothing was cancelled, because OpenMES could not be asked: %(error)s",
                               error=str(exc))) from exc
         # Raising would forget which orders are still on hold: record them instead.
-        failed.cancelling = True
-        self.env["openmes.cancellation"].sudo().create({
-            "state": "releasing",
-            "company_id": self[0].company_id.id,
-            "root_order_ids": [(6, 0, failed.ids)],
-        })
+        self.env["openmes.cancellation"]._release_later(failed)
         message = _("Nothing was cancelled, because OpenMES could not be asked: %(error)s", error=str(exc))
         for production in self:
             production.message_post(body=message)
@@ -730,20 +837,31 @@ class SaleOrder(models.Model):
     openmes_cancelling = fields.Boolean("Being Cancelled", readonly=True, copy=False, tracking=True)
 
     def _action_cancel(self):
-        if self.env.context.get(CONFIRMED):
+        if self.env.su and self.env.context.get(CONFIRMED):
             return super()._action_cancel()
         if any(self.mapped("openmes_cancelling")):
             raise UserError(_("This order is already waiting for OpenMES to confirm its cancellation."))
+        managed = self.filtered(lambda o: o.company_id.sudo().openmes_enabled)
         res = True
-        for order in self:
-            if order.company_id.sudo().openmes_enabled:
-                res = order._openmes_cancel_sale() and res
-            else:
-                res = super(SaleOrder, order)._action_cancel() and res
+        if self - managed:
+            res = super(SaleOrder, self - managed)._action_cancel()
+        # Checked before anything: what follows works as superuser and calls OpenMES.
+        managed.check_access("write")
+        plans = []
+        try:
+            for order in managed:
+                plans.append(order._openmes_prepare_sale_cancel())
+        except UserError:
+            for plan in plans:
+                self.env["openmes.cancellation"]._release(plan["held"])
+            raise
+        for order, plan in zip(managed, plans):
+            order._openmes_cancel_sale(plan)
         return res
 
-    def _openmes_cancel_sale(self):
-        """Cancel what production has not started; tell about the rest."""
+    def _openmes_prepare_sale_cancel(self):
+        """Check production and hold what has not started. Nothing is cancelled
+        yet, so a failure leaves everything as it was."""
         self.ensure_one()
         Cancellation = self.env["openmes.cancellation"]
         order = self.sudo()
@@ -785,14 +903,21 @@ class SaleOrder(models.Model):
             raise UserError(_(
                 "Nothing was cancelled, because OpenMES could not be asked. Some work orders may still "
                 "be on hold there: cancel again once OpenMES is reachable. %(error)s", error=str(exc))) from exc
+        return {"held": held, "unsent": unsent, "started": started, "productions": productions,
+                "report": report, "cancel": cancel}
+
+    def _openmes_cancel_sale(self, plan):
+        """Cancel what production has not started; tell about the rest."""
+        self.ensure_one()
+        Cancellation = self.env["openmes.cancellation"]
+        order = self.sudo()
+        held, unsent, cancel = plan["held"], plan["unsent"], plan["cancel"]
         going = held.filtered(lambda w: w.source_type == "sale_line" or w.production_id in cancel)
         unsent.filtered(lambda w: w.source_type == "sale_line" or w.production_id in cancel).write(
             {"state": "cancelled", "last_error": False})
-        left = productions - cancel
-        self._openmes_notify_started(left, report, started)
+        self._openmes_notify_started(plan["productions"] - cancel, plan["report"], plan["started"])
         # The sale order itself is cancelled once OpenMES confirmed all of these.
-        record = Cancellation._start(child_productions=cancel, child_orders=going, sale_order=order)
-        return True
+        Cancellation._start(child_productions=cancel, child_orders=going, sale_order=order)
 
     def _openmes_notify_started(self, productions, report, line_orders):
         """Production that goes on although the sale is cancelled needs a person."""

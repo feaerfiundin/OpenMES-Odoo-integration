@@ -1,4 +1,9 @@
-from odoo import fields, models
+from datetime import timedelta
+
+from odoo import api, fields, models
+
+# How long a synchronisation log is kept.
+LOG_TTL = timedelta(days=90)
 
 
 class OpenmesSyncLog(models.Model):
@@ -40,3 +45,16 @@ class OpenmesSyncLog(models.Model):
         default=lambda self: self.env.company,
         help="The company whose OpenMES instance was synchronised.",
     )
+
+    @api.autovacuum
+    def _gc_openmes_sync_logs(self):
+        """Delete old logs, keeping the latest run of each synchronisation:
+        the problem alerts and the settings read it."""
+        self.env.cr.execute(
+            "SELECT DISTINCT ON (company_id, operation) id FROM openmes_sync_log "
+            "ORDER BY company_id, operation, id DESC"
+        )
+        latest = [row[0] for row in self.env.cr.fetchall()]
+        self.sudo().search(
+            [("create_date", "<", fields.Datetime.now() - LOG_TTL), ("id", "not in", latest)]
+        ).unlink()

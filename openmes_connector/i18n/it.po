@@ -985,6 +985,7 @@ msgid "Last Change in OpenMES"
 msgstr "Ultima modifica in OpenMES"
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__last_error
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__last_error
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__last_error
 msgid "Last Error"
@@ -3295,6 +3296,7 @@ msgstr "Risposta imprevista da OpenMES all'annullamento."
 
 #. module: openmes_connector
 #. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 #: code:addons/openmes_connector/models/openmes_webhook.py:0
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
@@ -4135,3 +4137,31 @@ msgstr "Chiusa automaticamente: OpenMES ha confermato l'annullamento."
 #: model:ir.model.fields,field_description:openmes_connector.field_mail_activity__openmes_until_cancelled
 msgid "Openmes Until Cancelled"
 msgstr "Aperta fino all'annullamento (OpenMES)"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_alert.py:0
+msgid "Cancellation of %(name)s (%(company)s): %(error)s"
+msgstr "Annullamento di %(name)s (%(company)s): %(error)s"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "OpenMES cancelled, but Odoo could not cancel %(document)s: %(error)s"
+msgstr "OpenMES ha annullato, ma Odoo non è riuscito ad annullare %(document)s: %(error)s"
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES did not cancel work order %(order)s. Work orders %(cancelled)s were "
+"already cancelled; the others put on hold are released."
+msgstr "OpenMES non ha annullato l'ordine di lavoro %(order)s. Gli ordini di lavoro %(cancelled)s erano già stati annullati; gli altri bloccati sono stati sbloccati."
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES had already cancelled work orders %(orders)s: send them again from "
+"the work order if still needed."
+msgstr "OpenMES aveva già annullato gli ordini di lavoro %(orders)s: se servono ancora, inviarli di nuovo dall'ordine di lavoro."

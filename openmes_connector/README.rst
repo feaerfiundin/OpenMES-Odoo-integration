@@ -45,6 +45,11 @@ Features
   The others stay open and are listed in a To-Do.
   The To-Dos asking to cancel a production, or reporting a refused
   cancellation, are marked done once OpenMES confirms the cancellation.
+  Cancelling needs write access to the document. Every order is checked and
+  held before any is cancelled in OpenMES; if Odoo then cannot cancel its own
+  document it keeps trying and the problem alerts report it.
+* **Synchronisation logs** older than 90 days are deleted, except the latest
+  run of each synchronisation.
 * **Cancelling a sale order** checks its production: what has not started is
   cancelled (the sale order waits for OpenMES to confirm), what has started is
   left running and its responsible gets a To-Do. A sale-line work order in

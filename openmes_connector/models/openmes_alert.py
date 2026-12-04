@@ -56,6 +56,20 @@ class OpenmesAlert(models.AbstractModel):
                 name=order.name, company=order.company_id.name, error=order.last_error or "",
             ))
 
+        for cancellation in sudo.env["openmes.cancellation"].search(
+            [("state", "in", ("waiting", "releasing")), ("last_error", "!=", False)], order="id"
+        ):
+            documents = (
+                cancellation.sale_order_id.mapped("name")
+                + cancellation.root_production_ids.mapped("name")
+                + cancellation.root_order_ids.mapped("name")
+            )
+            problems.append(_(
+                "Cancellation of %(name)s (%(company)s): %(error)s",
+                name=", ".join(documents), company=cancellation.company_id.name,
+                error=cancellation.last_error,
+            ))
+
         for event in sudo.env["openmes.webhook.event"].search([("state", "=", "error")], order="id"):
             problems.append(_(
                 "Webhook event %(event)s %(order)s (%(company)s): %(error)s",

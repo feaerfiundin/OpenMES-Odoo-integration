@@ -8,8 +8,9 @@ from odoo.tests import tagged
 from .common import REQUEST_PATH, FakeMes, OpenmesCase
 
 
-@tagged("post_install", "-at_install")
-class TestCancellation(OpenmesCase):
+class CancellationCase(OpenmesCase):
+    """Three manufacturing levels and the helpers to drive a fake OpenMES."""
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -56,6 +57,9 @@ class TestCancellation(OpenmesCase):
     def _advance(self, mes):
         self._run(mes, self.env["openmes.cancellation"]._cron_advance)
 
+
+@tagged("post_install", "-at_install")
+class TestCancellation(CancellationCase):
     def test_idle_orders_are_cancelled_once_openmes_confirms(self):
         desk, frame, tube, mes = self._orders()
         self._run(mes, desk.action_cancel)

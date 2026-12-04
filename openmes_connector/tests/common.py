@@ -58,7 +58,7 @@ class FakeMes:
         path = url.split("/work-orders/")[1].split("/")
         name, action = path[0], path[1] if len(path) > 1 else "show"
         self.calls.append((action, name))
-        if action in self.down:
+        if action in self.down or (action, name) in self.down:
             raise requests.ConnectionError("down")
         order = self.orders[name]
         status = order["status"]

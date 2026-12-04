@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 06:33+0000\n"
-"PO-Revision-Date: 2026-12-04 06:33+0000\n"
+"POT-Creation-Date: 2026-12-04 07:07+0000\n"
+"PO-Revision-Date: 2026-12-04 07:07+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -440,6 +440,12 @@ msgstr ""
 #. module: openmes_connector
 #: model:ir.model.fields.selection,name:openmes_connector.selection__openmes_work_order__change_request_type__cancel
 msgid "Cancellation"
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_alert.py:0
+msgid "Cancellation of %(name)s (%(company)s): %(error)s"
 msgstr ""
 
 #. module: openmes_connector
@@ -1020,6 +1026,7 @@ msgid "Last Change in OpenMES"
 msgstr ""
 
 #. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_openmes_cancellation__last_error
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_webhook_event__last_error
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_work_order__last_error
 msgid "Last Error"
@@ -1792,6 +1799,12 @@ msgstr ""
 
 #. module: openmes_connector
 #. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "OpenMES cancelled, but Odoo could not cancel %(document)s: %(error)s"
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
 #: code:addons/openmes_connector/models/res_config_settings.py:0
 msgid "OpenMES connection failed"
 msgstr ""
@@ -1807,6 +1820,14 @@ msgstr ""
 msgid ""
 "OpenMES did not cancel work order %(order)s. Nothing was cancelled and the "
 "orders put on hold are released."
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES did not cancel work order %(order)s. Work orders %(cancelled)s were "
+"already cancelled; the others put on hold are released."
 msgstr ""
 
 #. module: openmes_connector
@@ -1883,6 +1904,14 @@ msgstr ""
 msgid ""
 "OpenMES finished work order %(order)s with nothing produced; the "
 "manufacturing order was left open."
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid ""
+"OpenMES had already cancelled work orders %(orders)s: send them again from "
+"the work order if still needed."
 msgstr ""
 
 #. module: openmes_connector
@@ -3288,6 +3317,7 @@ msgstr ""
 
 #. module: openmes_connector
 #. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
 #: code:addons/openmes_connector/models/openmes_stock_document.py:0
 #: code:addons/openmes_connector/models/openmes_webhook.py:0
 #: code:addons/openmes_connector/models/openmes_work_order.py:0
