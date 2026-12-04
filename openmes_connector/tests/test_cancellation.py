@@ -171,6 +171,15 @@ class TestCancellation(OpenmesCase):
         self.assertIn(order.name, str(desk.activity_ids.mapped("note")))
         self.assertFalse(any(o["held"] for o in mes.orders.values()))
 
+        # Somebody cancels it: the to-do closes once OpenMES confirms, not before.
+        self._run(mes, desk.action_cancel)
+        self.assertIn(order.name, str(desk.activity_ids.mapped("note")))
+        mes.get(desk).update(status="CANCELLED", held=False)
+        self._advance(mes)
+        self.assertEqual(desk.state, "cancel")
+        self.assertFalse(desk.activity_ids.filtered("openmes_until_cancelled"))
+        self.assertIn("Closed automatically", str(desk.message_ids.mapped("body")))
+
     def test_sale_waits_for_a_confirmation_that_did_not_arrive(self):
         order, desk, frame, tube, mes = self._sale()
         mes.down = {"cancel"}
@@ -197,9 +206,31 @@ class TestCancellation(OpenmesCase):
         self._run(mes, work_order.action_openmes_cancel_in_mes)
         self.assertTrue(work_order.cancelling)
         self.assertNotEqual(work_order.state, "cancelled")
+        mes.orders[work_order.name]["requests"] = [{"id": 5, "status": "REJECTED"}]
+        self._advance(mes)
+        self.assertEqual(len(order.activity_ids.filtered("openmes_until_cancelled")), 2,
+                         "needs cancelling, and refused: both stay")
+        self._run(mes, work_order.action_openmes_cancel_in_mes)
         mes.orders[work_order.name].update(status="CANCELLED")
         self._advance(mes)
         self.assertEqual(work_order.state, "cancelled")
+        self.assertFalse(order.activity_ids.filtered("openmes_until_cancelled"))
+
+    def test_sale_todo_waits_for_every_work_order(self):
+        self._configure(order_source="sale_lines")
+        order = self._create_order([(self.bread, 3, {}), (self.bread, 4, {})])
+        order.action_confirm()
+        first, second = order.openmes_work_order_ids
+        for number, work_order in enumerate(first | second, 3):
+            work_order.write({"state": "sent", "mes_id": number, "mes_status": "IN_PROGRESS"})
+        mes = FakeMes(first | second)
+        mes.set(first, status="IN_PROGRESS")
+        mes.set(second, status="IN_PROGRESS")
+        self._run(mes, order._action_cancel)
+        first._openmes_apply_status({"status": "CANCELLED"})
+        self.assertTrue(order.activity_ids.filtered("openmes_until_cancelled"))
+        second._openmes_apply_status({"status": "CANCELLED"})
+        self.assertFalse(order.activity_ids.filtered("openmes_until_cancelled"))
 
     def test_event_arriving_before_the_check_clears_being_cancelled(self):
         self._configure(order_source="sale_lines")

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:54+0000\n"
-"PO-Revision-Date: 2026-12-03 10:54+0000\n"
+"POT-Creation-Date: 2026-12-04 06:33+0000\n"
+"PO-Revision-Date: 2026-12-04 06:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -226,6 +226,11 @@ msgstr ""
 #. module: openmes_connector
 #: model:ir.model.fields,field_description:openmes_connector.field_openmes_line__active
 msgid "Active"
+msgstr ""
+
+#. module: openmes_connector
+#: model:ir.model,name:openmes_connector.model_mail_activity
+msgid "Activity"
 msgstr ""
 
 #. module: openmes_connector
@@ -544,6 +549,12 @@ msgstr ""
 #. module: openmes_connector
 #: model_terms:ir.ui.view,arch_db:openmes_connector.view_openmes_work_order_form
 msgid "Close Manufacturing Order"
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Closed automatically: OpenMES confirmed the cancellation."
 msgstr ""
 
 #. module: openmes_connector
@@ -2278,6 +2289,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/openmes_connector/models/openmes_work_order_attention.py:0
 msgid "OpenMES: under-production"
+msgstr ""
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_mail_activity__openmes_until_cancelled
+msgid "Openmes Until Cancelled"
 msgstr ""
 
 #. module: openmes_connector

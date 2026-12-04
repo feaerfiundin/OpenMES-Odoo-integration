@@ -62,6 +62,21 @@ class OpenmesClient(models.AbstractModel):
         return self._order_call("POST", order_no, "release", payload={})
 
 
+class MailActivity(models.Model):
+    _inherit = "mail.activity"
+
+    # To-dos asking for, or about, a cancellation that is still missing.
+    openmes_until_cancelled = fields.Boolean(readonly=True, copy=False)
+
+    def _openmes_close_cancelled(self):
+        """Mark done the to-dos that the confirmed cancellation has answered."""
+        root = self.env.ref("base.user_root")
+        for activity in self.sudo().filtered("openmes_until_cancelled"):
+            closing = activity.with_user(root).with_context(lang=activity.user_id.lang)
+            closing.action_feedback(
+                feedback=closing.env._("Closed automatically: OpenMES confirmed the cancellation."))
+
+
 class OpenmesWorkOrder(models.Model):
     _inherit = "openmes.work.order"
 
@@ -98,6 +113,11 @@ class OpenmesWorkOrder(models.Model):
 
     def write(self, vals):
         res = super().write(vals)
+        if vals.get("state") == "cancelled":
+            # A sale order's to-dos wait for all of its work orders.
+            for sale in self.sudo().sale_order_id:
+                if all(w.state == "cancelled" for w in sale.openmes_work_order_ids):
+                    sale.activity_ids._openmes_close_cancelled()
         if {"mes_status", "change_request_status"} & set(vals) and any(self.mapped("cancelling")):
             self.env.ref("openmes_connector.ir_cron_openmes_send").sudo()._trigger()
         return res
@@ -338,6 +358,7 @@ class OpenmesCancellation(models.Model):
         record.sudo().activity_schedule(
             TODO_ACTIVITY,
             user_id=self.user_id.id,
+            openmes_until_cancelled=True,
             summary=_("Cancellation refused by OpenMES"),
             note=Markup("<p>%s</p>") % _(
                 "OpenMES did not cancel work order %(order)s. Nothing was cancelled and the orders "
@@ -464,7 +485,9 @@ class MrpProduction(models.Model):
                 raise UserError(_(
                     "OpenMES work orders %(orders)s are open: use Cancel on the manufacturing order, "
                     "which waits for OpenMES to confirm.", orders=", ".join(live.mapped("name"))))
-        return super()._action_cancel()
+        res = super()._action_cancel()
+        self.sudo().filtered(lambda p: p.state == "cancel").activity_ids._openmes_close_cancelled()
+        return res
 
     def button_mark_done(self):
         self._openmes_check_not_cancelling()
@@ -779,6 +802,7 @@ class SaleOrder(models.Model):
             production.activity_schedule(
                 TODO_ACTIVITY,
                 user_id=user.id,
+                openmes_until_cancelled=True,
                 summary=_("Sale order cancelled: cancel this production?"),
                 note=Markup("<p>%s</p>") % _(
                     "Sale order %(order)s was cancelled. This manufacturing order was not cancelled "
@@ -792,6 +816,7 @@ class SaleOrder(models.Model):
             self.sudo().activity_schedule(
                 TODO_ACTIVITY,
                 user_id=(self.user_id if self.user_id.active else self.env.user).id,
+                openmes_until_cancelled=True,
                 summary=_("Production started: it needs to be cancelled"),
                 note=Markup("<p>%s</p>") % _(
                     "OpenMES work orders %(orders)s are in production. Open each one and press "

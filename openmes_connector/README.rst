@@ -43,6 +43,8 @@ Features
 * **Component MOs** generated for a cancelled MO (at every level) are held and
   cancelled with it when nobody has started them and no other order needs them.
   The others stay open and are listed in a To-Do.
+  The To-Dos asking to cancel a production, or reporting a refused
+  cancellation, are marked done once OpenMES confirms the cancellation.
 * **Cancelling a sale order** checks its production: what has not started is
   cancelled (the sale order waits for OpenMES to confirm), what has started is
   left running and its responsible gets a To-Do. A sale-line work order in

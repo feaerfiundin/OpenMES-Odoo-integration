@@ -4119,3 +4119,19 @@ msgid ""
 msgstr ""
 "Questi ordini di lavoro OpenMES sono in aggiornamento in questo momento: "
 "riprovare tra poco."
+
+#. module: openmes_connector
+#: model:ir.model,name:openmes_connector.model_mail_activity
+msgid "Activity"
+msgstr ""
+
+#. module: openmes_connector
+#. odoo-python
+#: code:addons/openmes_connector/models/openmes_cancellation.py:0
+msgid "Closed automatically: OpenMES confirmed the cancellation."
+msgstr ""
+
+#. module: openmes_connector
+#: model:ir.model.fields,field_description:openmes_connector.field_mail_activity__openmes_until_cancelled
+msgid "Openmes Until Cancelled"
+msgstr ""
