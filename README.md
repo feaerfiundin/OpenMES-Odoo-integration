@@ -1,3 +1,5 @@
+> **Archiviato.** Questo progetto ora è in [feaerfiundin/odoo-modules](https://github.com/feaerfiundin/odoo-modules) (cartella openmes_connector). Questo repository non è più aggiornato.
+
 <p align="center"><img src="openmes_connector/static/description/openmes_logo.png" alt="OpenMES" width="240"/></p>
 
 # OpenMES Odoo integration
